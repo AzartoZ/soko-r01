@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <title>SOKO R-01 — Akustični &amp; Telemetrijski Moto Atelier</title>
   <meta name="description" content="SOKO R-01: 998 cc 90° V4 superbike (214 KS, 176 kg). Živi V4 akustični dinamometar, laboratorija nagiba i šasije, Rider Trezor i rezervacija.">
   <link rel="canonical" href="https://azartoz.github.io/soko-r01/">
@@ -75,6 +75,7 @@
 
       <nav class="site-nav" aria-label="Glavna navigacija">
         <a class="site-nav__link" href="#atelje">Atelje</a>
+        <a class="site-nav__link" href="#studio-3d">3D V4</a>
         <a class="site-nav__link" href="#dinamometar">Dinamometar</a>
         <a class="site-nav__link" href="#sasija">Šasija</a>
         <a class="site-nav__link" href="#specifikacije">Specifikacije</a>
@@ -129,6 +130,7 @@
       <ul class="mobile-nav__list">
         <li><a class="mobile-nav__link" href="#atelje">Atelje &amp; X-Ray</a></li>
         <li><a class="mobile-nav__link" href="#detalji">Makro detalji</a></li>
+        <li><a class="mobile-nav__link" href="#studio-3d">3D V4 Turntable</a></li>
         <li><a class="mobile-nav__link" href="#dinamometar">V4 Dinamometar</a></li>
         <li><a class="mobile-nav__link" href="#sasija">Laboratorija šasije</a></li>
         <li><a class="mobile-nav__link" href="#specifikacije">Specifikacije</a></li>
@@ -347,6 +349,91 @@
               </div>
             </div>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2B. Interaktivni 360° 3D V4 Studio Turntable -->
+    <section class="section section--dark surface-dark studio3d-section" id="studio-3d" aria-labelledby="studio3d-heading">
+      <div class="container">
+        <div class="dyno-topbar">
+          <div>
+            <span class="eyebrow">3D INŽENJERSKA INSPEKCIJA // 90° V4 SKLOP</span>
+            <h2 id="studio3d-heading">360° 3D Prikaz V4 Agregata &amp; Titanijumskog Izduva</h2>
+            <p class="studio3d-lead">
+              Prevucite direktno preko 3D sklopa, pomerajte 360° klizač ili izaberite ugao kamere da pregledate suvo kvačilo, 4 CNC usisna levka, kovan karbonski ram i termički obrađene titanijumske grane.
+            </p>
+          </div>
+
+          <div class="studio3d-topbar-actions">
+            <span class="studio3d-pill" id="studio3d-mode-pill" aria-live="polite">360° AUTO-ROTACIJA</span>
+            <button type="button" class="btn btn--dark-copper btn--sm" id="btn-studio3d-play" aria-pressed="false">
+              Pokreni 360° rotaciju
+            </button>
+          </div>
+        </div>
+
+        <div class="studio3d-card">
+          <div
+            class="studio3d-stage"
+            id="studio3d-stage"
+            tabindex="0"
+            role="region"
+            aria-label="Interaktivni 360° 3D prikaz V4 agregata. Koristite strelice levo i desno za okretanje ili Enter za pokretanje."
+          >
+            <video
+              id="v4-turntable-video"
+              class="studio3d-video"
+              width="1280"
+              height="720"
+              poster="./static/media/soko-v4-poster.webp"
+              muted
+              loop
+              playsinline
+              preload="metadata"
+            >
+              <source src="./static/media/soko-v4-turntable.webm" type="video/webm">
+              <source src="./static/media/soko-v4-turntable.mp4" type="video/mp4">
+            </video>
+
+            <div class="studio3d-hud" aria-hidden="true">
+              <span class="studio3d-hud__badge">AZIMUT <strong id="studio3d-angle-readout">000°</strong></span>
+              <span class="studio3d-hud__caption" id="studio3d-view-caption">Suvo kvačilo &amp; 3/4 desni bok</span>
+            </div>
+          </div>
+
+          <div class="studio3d-controls">
+            <div class="studio3d-scrub">
+              <div class="studio3d-scrub__head">
+                <label class="studio3d-scrub__label" for="studio3d-angle-slider">Ručna 360° rotacija (ili prevlačenje mišem / strelice ← →)</label>
+                <span class="studio3d-scrub__spec">1280×720 · 24 FPS · 998 CC 90° V4</span>
+              </div>
+              <input
+                type="range"
+                id="studio3d-angle-slider"
+                class="soko-range"
+                min="0"
+                max="360"
+                step="1"
+                value="0"
+              >
+            </div>
+
+            <div class="studio3d-bar">
+              <div class="studio3d-presets" role="group" aria-label="Brzi 3D uglovi kamere">
+                <button type="button" class="btn btn--dark btn--sm" data-studio3d-deg="0" aria-pressed="true">0° Suvo kvačilo</button>
+                <button type="button" class="btn btn--dark btn--sm" data-studio3d-deg="90" aria-pressed="false">90° Prednje grane</button>
+                <button type="button" class="btn btn--dark btn--sm" data-studio3d-deg="180" aria-pressed="false">180° 16T lančanik</button>
+                <button type="button" class="btn btn--dark btn--sm" data-studio3d-deg="270" aria-pressed="false">270° Usisni levci</button>
+              </div>
+
+              <div class="seg-control" role="group" aria-label="Brzina 360° rotacije">
+                <button type="button" class="seg-control__btn" data-studio3d-speed="0.5" aria-pressed="false">0.5×</button>
+                <button type="button" class="seg-control__btn" data-studio3d-speed="1" aria-pressed="true">1×</button>
+                <button type="button" class="seg-control__btn" data-studio3d-speed="1.5" aria-pressed="false">1.5×</button>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>

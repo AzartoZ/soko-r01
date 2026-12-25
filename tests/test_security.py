@@ -236,3 +236,14 @@ def test_webp_and_static_assets_serve_exact_mime_with_nosniff(client) -> None:
     assert js_resp.status_code == 200
     assert "javascript" in js_resp.headers["content-type"]
     assert js_resp.headers["x-content-type-options"] == "nosniff"
+
+    for media_path, expected_mime in (
+        ("/static/media/soko-v4-turntable.mp4", "video/mp4"),
+        ("/static/media/soko-v4-turntable.webm", "video/webm"),
+        ("/static/media/soko-v4-poster.webp", "image/webp"),
+    ):
+        m_resp = client.get(media_path)
+        assert m_resp.status_code == 200
+        assert m_resp.headers["content-type"].startswith(expected_mime)
+        assert m_resp.headers["x-content-type-options"] == "nosniff"
+        assert "media-src 'self'" in m_resp.headers["content-security-policy"]

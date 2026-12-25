@@ -7,6 +7,7 @@
 
 import { getState, setState, subscribe, FINISH_LABELS } from './config-store.js';
 import { initTelemetryLab } from './telemetry-lab.js';
+import { initStudio3d } from './studio-3d.js';
 import { initSecurityVault } from './security-vault.js';
 import { initBooking, detectRuntimeMode } from './booking.js';
 
@@ -396,6 +397,7 @@ async function bootstrap() {
   initGalleryLightbox();
   initCtaAndFocusSync();
   initScrollReveals();
+  initStudio3d();
   initTelemetryLab();
   initSecurityVault({ openFocusTrap, closeFocusTrap });
   initBooking();

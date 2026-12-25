@@ -847,3 +847,146 @@ kbd {
   word-break: break-word;
   min-height: 2.5rem;
 }
+
+/* === 8. Interaktivni 360° 3D V4 Studio Turntable === */
+.studio3d-section {
+  border-bottom: 1px solid var(--color-dark-border);
+}
+
+.studio3d-lead {
+  margin-top: 0.5rem;
+  max-width: 64ch;
+  color: var(--color-dark-muted);
+  font-size: 0.96rem;
+}
+
+.studio3d-topbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.studio3d-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.7rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-dark-border);
+  background-color: var(--color-dark-surface);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  color: var(--color-accent-teal-dark);
+}
+
+.studio3d-card {
+  border: 1px solid var(--color-dark-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-dark-surface);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+
+.studio3d-stage {
+  position: relative;
+  background-color: #090b0e;
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.studio3d-stage.is-dragging {
+  cursor: grabbing;
+}
+
+.studio3d-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.studio3d-hud {
+  position: absolute;
+  inset-inline: 1rem;
+  bottom: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  pointer-events: none;
+}
+
+.studio3d-hud__badge,
+.studio3d-hud__caption {
+  padding: 0.35rem 0.7rem;
+  border-radius: var(--radius-sm);
+  background-color: rgba(17, 19, 23, 0.84);
+  border: 1px solid rgba(168, 177, 191, 0.25);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--color-dark-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.studio3d-hud__badge strong {
+  color: var(--color-accent-dark);
+  margin-left: 0.25rem;
+}
+
+.studio3d-controls {
+  padding: 1.15rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  border-top: 1px solid var(--color-dark-border);
+}
+
+.studio3d-scrub {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.studio3d-scrub__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.studio3d-scrub__label {
+  font-size: 0.88rem;
+  color: var(--color-dark-text);
+  font-weight: 500;
+}
+
+.studio3d-scrub__spec {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--color-dark-muted);
+}
+
+.studio3d-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.studio3d-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.studio3d-presets .btn[aria-pressed="true"] {
+  border-color: var(--color-accent-dark);
+  color: var(--color-accent-dark);
+}

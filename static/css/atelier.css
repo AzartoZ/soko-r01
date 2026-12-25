@@ -1,0 +1,1247 @@
+/* SOKO R-01 — Atelier Light Layer: Header, Hero Konfigurator, X-Ray, Galerija, Specifikacije, Rezervacija, Footer */
+
+/* === Fiksni Header === */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  height: var(--header-h-mobile);
+  background-color: rgba(244, 242, 237, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--color-border);
+}
+
+@media (min-width: 960px) {
+  .site-header {
+    height: var(--header-h);
+  }
+}
+
+.site-header__inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 44px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.brand-mark:hover {
+  color: var(--color-text);
+}
+
+.brand-mark__slash {
+  color: var(--color-primary-text);
+  font-family: var(--font-mono);
+}
+
+.brand-mark__icon {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+}
+
+.site-nav {
+  display: none;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+@media (min-width: 960px) {
+  .site-nav {
+    display: flex;
+  }
+}
+
+.site-nav__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 0.8rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--color-text);
+  text-decoration: none;
+  transition: background-color var(--dur-micro) var(--ease-standard), color var(--dur-micro) var(--ease-standard);
+}
+
+.site-nav__link:hover {
+  background-color: var(--color-surface-alt);
+  color: var(--color-primary-text);
+}
+
+.site-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.header-cta {
+  display: none;
+}
+
+@media (min-width: 960px) {
+  .header-cta {
+    display: inline-flex;
+  }
+}
+
+/* Status pilula Stit & Integritet */
+.shield-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.4rem 0.75rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border-strong);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  transition: border-color var(--dur-micro) var(--ease-standard), background-color var(--dur-micro) var(--ease-standard);
+}
+
+.shield-pill:hover {
+  border-color: var(--color-accent);
+  background-color: var(--color-surface-alt);
+}
+
+.shield-pill__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--color-warning);
+  flex-shrink: 0;
+}
+
+.shield-pill[data-mode="api"] .shield-pill__dot {
+  background-color: var(--color-accent);
+}
+
+.shield-pill__label {
+  display: none;
+}
+
+@media (min-width: 560px) {
+  .shield-pill__label {
+    display: inline;
+  }
+}
+
+.menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--color-border-strong);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+}
+
+@media (min-width: 960px) {
+  .menu-toggle {
+    display: none;
+  }
+}
+
+/* === Mobilni Drawer === */
+.mobile-nav-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  background-color: rgba(17, 19, 23, 0.72);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.mobile-nav {
+  width: min(340px, 100vw);
+  height: 100%;
+  background-color: var(--color-dark-bg);
+  color: var(--color-dark-text);
+  border-left: 1px solid var(--color-dark-border);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  box-shadow: var(--shadow-drawer);
+}
+
+.mobile-nav__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--color-dark-border);
+}
+
+.mobile-nav__brand {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--color-dark-text);
+}
+
+.mobile-nav__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.mobile-nav__link {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0.65rem 0.9rem;
+  border-radius: var(--radius-sm);
+  color: var(--color-dark-text);
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.mobile-nav__link:hover {
+  background-color: var(--color-dark-elevated);
+  color: var(--color-accent-dark);
+}
+
+.mobile-nav__footer {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-dark-border);
+}
+
+/* === 1. Hero Studio Konfigurator (#atelje) === */
+.hero-section {
+  padding-top: clamp(2rem, 4.5vw, 3.75rem);
+  padding-bottom: var(--section-py);
+}
+
+.hero-editorial {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: end;
+  margin-bottom: clamp(1.75rem, 3.5vw, 2.5rem);
+}
+
+@media (min-width: 960px) {
+  .hero-editorial {
+    grid-template-columns: 7fr 5fr;
+    gap: 2.5rem;
+  }
+}
+
+.hero-editorial__title-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.hero-editorial__meta-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.hero-lead {
+  max-width: 58ch;
+  color: var(--color-text-muted);
+  font-size: 1.03rem;
+}
+
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.hero-kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin-top: 0.25rem;
+}
+
+.hero-kpi {
+  padding: 0.75rem 0.85rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.hero-kpi__val {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(0.95rem, 1.8vw, 1.15rem);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.hero-kpi__label {
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+}
+
+/* Wind-Tunnel Studijska Scena */
+.atelier-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1.5px solid var(--color-border);
+  background-color: #EBE8E1;
+  box-shadow: var(--shadow-subtle);
+  transition:
+    background-color var(--dur-ui) var(--ease-standard),
+    border-color var(--dur-ui) var(--ease-standard);
+}
+
+.atelier-stage__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: filter var(--dur-ui) var(--ease-standard);
+}
+
+/* 3 Fabricke zavrsne obrade bez inline stilova */
+.atelier-stage[data-stage-finish="titanium-alabaster"] {
+  background-color: #EBE8E1;
+  border-color: var(--color-border);
+}
+
+.atelier-stage[data-stage-finish="titanium-alabaster"] .atelier-stage__img {
+  filter: none;
+}
+
+.atelier-stage[data-stage-finish="carbon-night"] {
+  background-color: var(--color-dark-surface);
+  border-color: var(--color-dark-border-strong);
+}
+
+.atelier-stage[data-stage-finish="carbon-night"] .atelier-stage__img {
+  filter: brightness(0.86) contrast(1.14) saturate(0.8);
+}
+
+.atelier-stage[data-stage-finish="copper-track"] {
+  background-color: #E7DDD3;
+  border-color: var(--color-primary);
+}
+
+.atelier-stage[data-stage-finish="copper-track"] .atelier-stage__img {
+  filter: contrast(1.06) saturate(1.2) sepia(0.14);
+}
+
+.atelier-stage__badge {
+  position: absolute;
+  top: 0.85rem;
+  left: 0.85rem;
+  z-index: 3;
+  padding: 0.35rem 0.7rem;
+  border-radius: var(--radius-pill);
+  background-color: rgba(20, 23, 28, 0.84);
+  color: var(--color-dark-text);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+}
+
+/* Kalibrisani X-Ray Pinovi (nula inline style atributa!) */
+.xray-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+}
+
+.xray-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.xray-pin__dot {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: var(--color-text);
+  color: var(--color-surface);
+  border: 2px solid var(--color-surface);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(20, 23, 28, 0.35);
+  transition: transform var(--dur-micro) var(--ease-standard), background-color var(--dur-micro) var(--ease-standard), border-color var(--dur-micro) var(--ease-standard);
+}
+
+.xray-pin:hover .xray-pin__dot {
+  transform: scale(1.12);
+  border-color: var(--color-primary);
+}
+
+.xray-pin:focus-visible {
+  box-shadow: none;
+}
+
+.xray-pin:focus-visible .xray-pin__dot {
+  box-shadow: 0 0 0 3px #FFFFFF, 0 0 0 6px var(--color-accent);
+}
+
+.xray-pin[aria-pressed="true"] .xray-pin__dot {
+  background-color: var(--color-primary);
+  color: var(--color-primary-contrast);
+  border-color: var(--color-surface);
+  transform: scale(1.12);
+}
+
+.xray-pin[aria-pressed="true"] .xray-pin__dot::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid var(--color-primary);
+  animation: xray-pulse 1.8s ease-out infinite;
+}
+
+@keyframes xray-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+/* Kalibrisane koordinate iz dizajn specifikacije */
+.xray-pin--1 { left: 26%; top: 64%; }
+.xray-pin--2 { left: 34%; top: 48%; }
+.xray-pin--3 { left: 47%; top: 60%; }
+.xray-pin--4 { left: 31%; top: 31%; }
+.xray-pin--5 { left: 72%; top: 66%; }
+.xray-pin--6 { left: 72%; top: 31%; }
+
+/* Finish Switcher + X-Ray Detalj Panel ispod scene */
+.atelier-controls {
+  margin-top: 1rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 960px) {
+  .atelier-controls {
+    grid-template-columns: 5fr 7fr;
+    align-items: stretch;
+  }
+}
+
+.finish-bar {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.finish-bar__heading {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-muted);
+}
+
+.finish-options {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.5rem;
+}
+
+@media (min-width: 520px) {
+  .finish-options {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.finish-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 48px;
+  padding: 0.55rem 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--color-border);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  text-align: left;
+  transition: background-color var(--dur-micro) var(--ease-standard), border-color var(--dur-micro) var(--ease-standard), color var(--dur-micro) var(--ease-standard);
+}
+
+.finish-btn:hover {
+  border-color: var(--color-border-strong);
+  background-color: var(--color-surface-alt);
+}
+
+.finish-btn[aria-pressed="true"] {
+  background-color: var(--color-text);
+  border-color: var(--color-text);
+  color: var(--color-surface);
+}
+
+.finish-btn__swatch {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 1.5px solid rgba(20, 23, 28, 0.25);
+}
+
+.finish-btn[aria-pressed="true"] .finish-btn__swatch {
+  border-color: rgba(255, 255, 255, 0.7);
+}
+
+.finish-btn__swatch--ta { background: linear-gradient(135deg, #F4F2ED 45%, #B8B2A6 100%); }
+.finish-btn__swatch--kn { background: linear-gradient(135deg, #272D37 40%, #111317 100%); }
+.finish-btn__swatch--bs { background: linear-gradient(135deg, #E86A3B 35%, #9A3412 100%); }
+
+.finish-btn__meta {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.finish-btn__name {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.finish-btn__code {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  opacity: 0.8;
+}
+
+/* X-Ray Inzenjerski Panel */
+.xray-panel {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-primary);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.xray-panel__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.xray-panel__counter {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-primary-text);
+}
+
+.xray-panel__metric {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-xs);
+  background-color: var(--color-surface-alt);
+  color: var(--color-text);
+}
+
+.xray-panel__desc {
+  color: var(--color-text-muted);
+  font-size: 0.9375rem;
+}
+
+.xray-panel__nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-top: 0.4rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.xray-panel__btns {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* === 2. Makro Galerija & Lightbox (#detalji) === */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .gallery-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.gallery-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-subtle);
+}
+
+.gallery-card__media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background-color: var(--color-dark-surface);
+}
+
+.gallery-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--dur-ui) var(--ease-out-expo);
+}
+
+.gallery-card:hover .gallery-card__img {
+  transform: scale(1.03);
+}
+
+.gallery-card__body {
+  padding: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  flex: 1;
+}
+
+.gallery-card__tag {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-accent);
+}
+
+.gallery-card__text {
+  font-size: 0.9375rem;
+  color: var(--color-text-muted);
+}
+
+.gallery-card__footer {
+  margin-top: auto;
+  padding-top: 0.6rem;
+}
+
+/* Tastaturni Lightbox */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background-color: rgba(17, 19, 23, 0.94);
+  color: var(--color-dark-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1rem, 3vw, 2rem);
+}
+
+.lightbox__dialog {
+  width: min(960px, 100%);
+  max-height: 92vh;
+  background-color: var(--color-dark-surface);
+  border: 1px solid var(--color-dark-border);
+  border-radius: var(--radius-lg);
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  overflow-y: auto;
+}
+
+.lightbox__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.lightbox__counter {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--color-accent-dark);
+}
+
+.lightbox__figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.lightbox__img {
+  width: 100%;
+  max-height: 62vh;
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-dark-bg);
+}
+
+.lightbox__caption {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.lightbox__tag {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--color-primary-dark);
+}
+
+.lightbox__desc {
+  color: var(--color-dark-muted);
+  font-size: 0.95rem;
+}
+
+.lightbox__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--color-dark-border);
+}
+
+/* === 5. Tehnicke Specifikacije (#specifikacije) === */
+.specs-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .specs-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.spec-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-top: 3px solid var(--color-text);
+  border-radius: var(--radius-md);
+  padding: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  box-shadow: var(--shadow-subtle);
+}
+
+.spec-card--copper {
+  border-top-color: var(--color-primary);
+}
+
+.spec-card--teal {
+  border-top-color: var(--color-accent);
+}
+
+.spec-list {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.spec-list__row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--color-surface-alt);
+}
+
+.spec-list__row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.spec-list__row dt {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
+.spec-list__row dd {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-text);
+  text-align: right;
+}
+
+/* === 6. Rezervacija & Rider Trezor (#rezervacija) === */
+.config-sync-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.9rem 1.1rem;
+  background-color: var(--color-surface-alt);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  margin-bottom: 1rem;
+  transition: border-color var(--dur-ui) var(--ease-standard), box-shadow var(--dur-ui) var(--ease-standard);
+}
+
+.config-sync-bar.is-highlighted {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(11, 110, 109, 0.2);
+}
+
+.config-sync-bar__title {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-primary-text);
+  margin-right: 0.35rem;
+}
+
+.config-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: var(--radius-xs);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.8rem;
+  color: var(--color-text);
+}
+
+.config-chip strong {
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+/* Dual-Mode Transparentni Baner */
+.mode-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem 1.25rem;
+  padding: 1rem 1.2rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-warning);
+  background-color: var(--color-warning-bg);
+  color: var(--color-warning);
+  margin-bottom: 1.5rem;
+  font-size: 0.9375rem;
+}
+
+.mode-banner[data-mode="api"] {
+  border-left-color: var(--color-accent);
+  background-color: var(--color-success-bg);
+  color: var(--color-success);
+}
+
+.mode-banner__text {
+  max-width: 72ch;
+}
+
+.booking-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .booking-grid {
+    grid-template-columns: 7fr 5fr;
+  }
+}
+
+.booking-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  box-shadow: var(--shadow-subtle);
+}
+
+.booking-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.booking-form__row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 600px) {
+  .booking-form__row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.field__label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.char-counter {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+}
+
+.consent-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  min-height: 44px;
+  padding-top: 0.25rem;
+}
+
+.consent-row input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+  margin-top: 0.1rem;
+  flex-shrink: 0;
+  accent-color: var(--color-accent);
+  cursor: pointer;
+}
+
+.consent-row label {
+  font-size: 0.9rem;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.form-status {
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.form-status--error {
+  background-color: var(--color-error-bg);
+  border: 1px solid var(--color-error);
+  color: var(--color-error);
+}
+
+.form-status--success {
+  background-color: var(--color-success-bg);
+  border: 1px solid var(--color-success);
+  color: var(--color-success);
+}
+
+/* Desna kolona: Kriptografski Modul (Propusnica + Rider Trezor) */
+.crypto-column {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.crypto-panel {
+  background-color: var(--color-dark-surface);
+  color: var(--color-dark-text);
+  border: 1px solid var(--color-dark-border);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.2rem, 2.5vw, 1.6rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.crypto-panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  background-color: var(--color-dark-elevated);
+  color: var(--color-dark-muted);
+  border: 1px solid var(--color-dark-border-strong);
+}
+
+.status-badge--ok {
+  color: var(--color-dark-success);
+  border-color: var(--color-dark-success);
+}
+
+.status-badge--warn {
+  color: var(--color-dark-warning);
+  border-color: var(--color-dark-warning);
+}
+
+.status-badge--err {
+  color: var(--color-dark-error);
+  border-color: var(--color-dark-error);
+}
+
+.pass-card {
+  background-color: var(--color-dark-bg);
+  border: 1px solid var(--color-dark-border);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.pass-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.84rem;
+  border-bottom: 1px solid var(--color-dark-border);
+  padding-bottom: 0.45rem;
+}
+
+.pass-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.pass-row__k {
+  color: var(--color-dark-muted);
+}
+
+.pass-row__v {
+  font-family: var(--font-mono);
+  color: var(--color-dark-text);
+  word-break: break-all;
+  text-align: right;
+}
+
+.hash-box {
+  background-color: var(--color-dark-bg);
+  border: 1px solid var(--color-dark-border);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 0.8rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-accent-dark);
+  word-break: break-all;
+}
+
+.vault-actions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.55rem;
+}
+
+@media (min-width: 480px) {
+  .vault-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.vault-msg {
+  font-size: 0.85rem;
+  padding: 0.65rem 0.8rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-dark-bg);
+  border: 1px solid var(--color-dark-border);
+  color: var(--color-dark-muted);
+}
+
+.vault-msg.is-ok {
+  border-color: var(--color-dark-success);
+  color: var(--color-dark-success);
+}
+
+.vault-msg.is-err {
+  border-color: var(--color-dark-error);
+  color: var(--color-dark-error);
+}
+
+/* === 8. Footer === */
+.site-footer {
+  background-color: var(--color-dark-bg);
+  color: var(--color-dark-text);
+  border-top: 1px solid var(--color-dark-border);
+  padding-top: clamp(2.75rem, 5vw, 4rem);
+  padding-bottom: 2rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--color-dark-border);
+}
+
+@media (min-width: 768px) {
+  .footer-grid {
+    grid-template-columns: 5fr 3fr 4fr;
+  }
+}
+
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--color-dark-text);
+  margin-bottom: 0.75rem;
+}
+
+.footer-brand__slash {
+  color: var(--color-primary-dark);
+  font-family: var(--font-mono);
+}
+
+.footer-text {
+  color: var(--color-dark-muted);
+  font-size: 0.92rem;
+  max-width: 44ch;
+}
+
+.footer-heading {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-accent-dark);
+  margin-bottom: 0.75rem;
+}
+
+.footer-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-dark-text);
+  text-decoration: none;
+  font-size: 0.9375rem;
+}
+
+.footer-links a:hover {
+  color: var(--color-accent-dark);
+  text-decoration: underline;
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 1.25rem;
+  font-size: 0.85rem;
+  color: var(--color-dark-muted);
+}
+
+.footer-bottom a {
+  color: var(--color-dark-text);
+  text-decoration: none;
+}
+
+.footer-bottom a:hover {
+  color: var(--color-accent-dark);
+  text-decoration: underline;
+}

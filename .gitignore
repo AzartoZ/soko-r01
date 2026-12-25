@@ -1,0 +1,31 @@
+# Okruženje i tajne
+.env
+.env.*
+!.env.example
+
+# Python i virtuelna okruženja
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+dist/
+build/
+
+# Lokalni podaci, SQLite WAL baze i outbox zapisi
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/outbox/
+*.sqlite
+*.sqlite3
+
+# Sistemski i editor fajlovi
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

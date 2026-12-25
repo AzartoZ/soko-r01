@@ -1,0 +1,81 @@
+/* SOKO R-01 — Design Tokens (Architectural Wind-Tunnel Atelier) */
+
+:root {
+  /* === Svetli studijski sloj (Architectural Wind-Tunnel) === */
+  --color-bg: #F4F2ED;
+  --color-surface: #FFFFFF;
+  --color-surface-alt: #EAE6DE;
+  --color-text: #14171C;
+  --color-text-muted: #4A515E;
+  --color-border: #D6D0C4;
+  --color-border-strong: #7A818D;
+
+  /* === Tamni telemetrijski sloj (Carbon Graphite Cockpit) === */
+  --color-dark-bg: #111317;
+  --color-dark-surface: #181C23;
+  --color-dark-elevated: #222832;
+  --color-dark-text: #F3F5F8;
+  --color-dark-muted: #A8B1BF;
+  --color-dark-border: #2D3542;
+  --color-dark-border-strong: #636D7E;
+
+  /* === Akcenti (Eloksirani bakar-vermilion + Telemetrijska tirkizna) === */
+  --color-primary: #C84B1F;
+  --color-primary-hover: #B03D16;
+  --color-primary-active: #9A3412;
+  --color-primary-text: #B03D16;
+  --color-primary-contrast: #FFFFFF;
+  --color-primary-dark: #E86A3B;
+  --color-primary-dark-ink: #111317;
+
+  --color-accent: #0B6E6D;
+  --color-accent-hover: #085655;
+  --color-accent-contrast: #FFFFFF;
+  --color-accent-dark: #2DD4BF;
+  --color-accent-dark-ink: #111317;
+
+  /* === Semanticke statusne boje === */
+  --color-error: #B91C1C;
+  --color-error-bg: #FEF2F2;
+  --color-success: #156B34;
+  --color-success-bg: #ECFDF3;
+  --color-warning: #924E06;
+  --color-warning-bg: #FFFBEB;
+
+  --color-dark-error: #F87171;
+  --color-dark-success: #34D399;
+  --color-dark-warning: #FBBF24;
+
+  /* === Fokus prsten === */
+  --focus-ring-light: 0 0 0 3px #F4F2ED, 0 0 0 5px #0B6E6D;
+  --focus-ring-dark: 0 0 0 3px #111317, 0 0 0 5px #2DD4BF;
+
+  /* === Tipografija (puna latin-ext podrska) === */
+  --font-display: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  /* === Razmaci, layout i elevacija === */
+  --container-max: 1240px;
+  --container-narrow: 760px;
+  --gutter: clamp(1rem, 3.5vw, 2rem);
+  --section-py: clamp(3.5rem, 6.5vw, 5.75rem);
+  --header-h: 68px;
+  --header-h-mobile: 60px;
+
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+
+  --shadow-subtle: 0 1px 2px rgba(20, 23, 28, 0.06), 0 8px 24px rgba(20, 23, 28, 0.05);
+  --shadow-drawer: -12px 0 36px rgba(0, 0, 0, 0.42);
+
+  /* === Motion tokeni === */
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --dur-micro: 150ms;
+  --dur-ui: 240ms;
+  --dur-reveal: 480ms;
+}

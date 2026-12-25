@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://azartoz.github.io/soko-r01/sitemap.xml

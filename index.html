@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <title>SOKO R-01 — Akustični &amp; Telemetrijski Moto Atelier</title>
+  <meta name="description" content="SOKO R-01: 998 cc 90° V4 superbike (214 KS, 176 kg). Živi V4 akustični dinamometar, laboratorija nagiba i šasije, Rider Trezor i rezervacija.">
+  <link rel="canonical" href="https://azartoz.github.io/soko-r01/">
+  <meta name="theme-color" content="#F4F2ED">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="sr_RS">
+  <meta property="og:url" content="https://azartoz.github.io/soko-r01/">
+  <meta property="og:title" content="SOKO R-01 — Akustični &amp; Telemetrijski Moto Atelier">
+  <meta property="og:description" content="998 cc 90° V4 superbike, 214 KS @ 13.500 o/min, 176 kg. Testirajte akustiku, fiziku nagiba i podesite šasiju pre dolaska u atelje.">
+  <meta property="og:image" content="https://azartoz.github.io/soko-r01/static/media/og-soko-r01.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SOKO R-01 — Akustični &amp; Telemetrijski Moto Atelier">
+  <meta name="twitter:description" content="998 cc 90° V4 superbike — živi dinamometar, laboratorija nagiba i šasije, kriptografski Rider Trezor.">
+  <meta name="twitter:image" content="https://azartoz.github.io/soko-r01/static/media/og-soko-r01.webp">
+
+  <link rel="icon" type="image/svg+xml" href="./static/media/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&subset=latin-ext&display=swap">
+
+  <link rel="stylesheet" href="./static/css/tokens.css">
+  <link rel="stylesheet" href="./static/css/base.css">
+  <link rel="stylesheet" href="./static/css/atelier.css">
+  <link rel="stylesheet" href="./static/css/cockpit.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "name": "SOKO R-01 — Akustični & Telemetrijski Moto Atelier",
+        "logo": "./static/media/favicon.svg"
+      },
+      {
+        "@type": "Product",
+        "name": "SOKO R-01",
+        "category": "Motorcycle",
+        "description": "Maloserijski inženjerski 998 cc 90° V4 superbike sa 214 KS pri 13.500 o/min, 122 Nm pri 10.500 o/min i suvom masom od 176 kg.",
+        "image": "./static/media/hero-soko-r01.webp",
+        "brand": {
+          "@type": "Brand",
+          "name": "SOKO"
+        },
+        "additionalProperty": [
+          { "@type": "PropertyValue", "name": "Zapremina agregata", "value": "998 cc 90° V4" },
+          { "@type": "PropertyValue", "name": "Maksimalna snaga", "value": "214 KS @ 13.500 o/min" },
+          { "@type": "PropertyValue", "name": "Maksimalni obrtni moment", "value": "122 Nm @ 10.500 o/min" },
+          { "@type": "PropertyValue", "name": "Suva masa", "value": "176 kg" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Preskoči na sadržaj</a>
+
+  <!-- 0. Fiksni Header -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand-mark" href="#atelje" aria-label="SOKO R-01 — povratak na vrh">
+        <img class="brand-mark__icon" src="./static/media/favicon.svg" alt="" width="28" height="28">
+        <span>SOKO <span class="brand-mark__slash">//</span> R-01</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Glavna navigacija">
+        <a class="site-nav__link" href="#atelje">Atelje</a>
+        <a class="site-nav__link" href="#dinamometar">Dinamometar</a>
+        <a class="site-nav__link" href="#sasija">Šasija</a>
+        <a class="site-nav__link" href="#specifikacije">Specifikacije</a>
+      </nav>
+
+      <div class="site-header__actions">
+        <button
+          type="button"
+          class="shield-pill"
+          id="open-security-drawer"
+          data-mode="demo"
+          aria-controls="security-drawer"
+          aria-expanded="false"
+        >
+          <span class="shield-pill__dot" aria-hidden="true"></span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 3l7 3v5c0 5-3.2 8.7-7 10-3.8-1.3-7-5-7-10V6l7-3z"/>
+            <path d="M9.5 12.2l1.8 1.8 3.6-3.8"/>
+          </svg>
+          <span class="shield-pill__label">Štit &amp; Integritet</span>
+        </button>
+
+        <a href="#rezervacija" class="btn btn--primary header-cta" data-sync-cta="header">Rezerviši prezentaciju</a>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="btn-mobile-menu"
+          aria-label="Otvori navigacioni meni"
+          aria-controls="mobile-nav"
+          aria-expanded="false"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="3" y1="7" x2="21" y2="7"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="17" x2="21" y2="17"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobilni Navigacioni Drawer -->
+  <div class="mobile-nav-backdrop" id="mobile-nav-backdrop" hidden>
+    <nav class="mobile-nav" id="mobile-nav" role="dialog" aria-modal="true" aria-label="Mobilna navigacija">
+      <div class="mobile-nav__header">
+        <span class="mobile-nav__brand">SOKO // R-01</span>
+        <button type="button" class="btn btn--ghost-dark btn--sm" id="btn-mobile-close" aria-label="Zatvori navigacioni meni">
+          Zatvori ×
+        </button>
+      </div>
+      <ul class="mobile-nav__list">
+        <li><a class="mobile-nav__link" href="#atelje">Atelje &amp; X-Ray</a></li>
+        <li><a class="mobile-nav__link" href="#detalji">Makro detalji</a></li>
+        <li><a class="mobile-nav__link" href="#dinamometar">V4 Dinamometar</a></li>
+        <li><a class="mobile-nav__link" href="#sasija">Laboratorija šasije</a></li>
+        <li><a class="mobile-nav__link" href="#specifikacije">Specifikacije</a></li>
+      </ul>
+      <div class="mobile-nav__footer">
+        <a href="#rezervacija" class="btn btn--primary btn--full" data-sync-cta="mobile">Rezerviši prezentaciju</a>
+        <a href="./politika-privatnosti.html" class="mobile-nav__link">Politika privatnosti</a>
+      </div>
+    </nav>
+  </div>
+
+  <main id="main-content">
+    <!-- 1. Hero Studio Konfigurator & 6 X-Ray Tacaka -->
+    <section class="hero-section" id="atelje" aria-labelledby="hero-heading">
+      <div class="container">
+        <div class="hero-editorial">
+          <div class="hero-editorial__title-col">
+            <span class="eyebrow">ATELJE PROTOTIP // 998 CC · 90° V4 · 176 KG</span>
+            <h1 id="hero-heading">SOKO R-01 — Akustični i telemetrijski superbike.</h1>
+          </div>
+
+          <div class="hero-editorial__meta-col">
+            <p class="hero-lead">
+              Precizna mehanika 90° V4 agregata i karbonske šasije, oblikovana u vazdušnom tunelu.
+              Testirajte akustiku, fiziku nagiba i podesite šasiju po sopstvenoj masi pre dolaska u atelje.
+            </p>
+            <div class="hero-cta-row">
+              <a href="#rezervacija" class="btn btn--primary" data-sync-cta="hero">Rezerviši prezentaciju</a>
+              <a href="#dinamometar" class="btn btn--secondary" id="cta-start-dyno">Pokreni V4 dinamometar</a>
+            </div>
+            <div class="hero-kpi-strip" aria-label="Ključni tehnički parametri">
+              <div class="hero-kpi">
+                <span class="hero-kpi__val">214 KS</span>
+                <span class="hero-kpi__label">@ 13.500 o/min</span>
+              </div>
+              <div class="hero-kpi">
+                <span class="hero-kpi__val">122 Nm</span>
+                <span class="hero-kpi__label">@ 10.500 o/min</span>
+              </div>
+              <div class="hero-kpi">
+                <span class="hero-kpi__val">176 kg</span>
+                <span class="hero-kpi__label">suva masa</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Wind-Tunnel Studijska Scena sa 6 X-Ray tacaka -->
+        <div class="atelier-stage" id="atelier-stage" data-stage-finish="titanium-alabaster">
+          <span class="atelier-stage__badge" id="stage-finish-badge">TA-01 // TITANIJUM ALABASTER</span>
+          <img
+            class="atelier-stage__img"
+            src="./static/media/hero-soko-r01.webp"
+            alt="Bočni studijski profil motocikla SOKO R-01 u alabasternom vazdušnom tunelu sa 90° V4 agregatom, karbonskim krilcima i lebdećim repom"
+            width="1440"
+            height="810"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+          >
+          <div class="xray-layer" role="group" aria-label="X-Ray inženjerske tačke na profilu motocikla">
+            <button type="button" class="xray-pin xray-pin--1" data-xray-id="1" aria-pressed="false" aria-label="Tačka 1: Prednje vešanje i radijalne kočnice">
+              <span class="xray-pin__dot">1</span>
+            </button>
+            <button type="button" class="xray-pin xray-pin--2" data-xray-id="2" aria-pressed="false" aria-label="Tačka 2: Karbonska aero krilca">
+              <span class="xray-pin__dot">2</span>
+            </button>
+            <button type="button" class="xray-pin xray-pin--3" data-xray-id="3" aria-pressed="true" aria-label="Tačka 3: 90° V4 agregat i titanijumski izduv">
+              <span class="xray-pin__dot">3</span>
+            </button>
+            <button type="button" class="xray-pin xray-pin--4" data-xray-id="4" aria-pressed="false" aria-label="Tačka 4: TFT kokpit i CNC trostruka stezaljka">
+              <span class="xray-pin__dot">4</span>
+            </button>
+            <button type="button" class="xray-pin xray-pin--5" data-xray-id="5" aria-pressed="false" aria-label="Tačka 5: Jednostrana viljuška i završni prenos">
+              <span class="xray-pin__dot">5</span>
+            </button>
+            <button type="button" class="xray-pin xray-pin--6" data-xray-id="6" aria-pressed="false" aria-label="Tačka 6: Lebdeći karbonski rep">
+              <span class="xray-pin__dot">6</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Finish Switcher + Usidreni X-Ray Inzenjerski Panel -->
+        <div class="atelier-controls">
+          <div class="finish-bar" role="group" aria-label="Fabrička završna obrada">
+            <span class="finish-bar__heading">Fabrička završna obrada (sinhronizovano sa rezervacijom)</span>
+            <div class="finish-options">
+              <button type="button" class="finish-btn" data-finish-btn="titanium-alabaster" aria-pressed="true">
+                <span class="finish-btn__swatch finish-btn__swatch--ta" aria-hidden="true"></span>
+                <span class="finish-btn__meta">
+                  <span class="finish-btn__name">Titanijum Alabaster</span>
+                  <span class="finish-btn__code">TA-01</span>
+                </span>
+              </button>
+              <button type="button" class="finish-btn" data-finish-btn="carbon-night" aria-pressed="false">
+                <span class="finish-btn__swatch finish-btn__swatch--kn" aria-hidden="true"></span>
+                <span class="finish-btn__meta">
+                  <span class="finish-btn__name">Karbon Noć</span>
+                  <span class="finish-btn__code">KN-02</span>
+                </span>
+              </button>
+              <button type="button" class="finish-btn" data-finish-btn="copper-track" aria-pressed="false">
+                <span class="finish-btn__swatch finish-btn__swatch--bs" aria-hidden="true"></span>
+                <span class="finish-btn__meta">
+                  <span class="finish-btn__name">Bakar Staza</span>
+                  <span class="finish-btn__code">BS-03</span>
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <div class="xray-panel" aria-live="polite">
+            <div class="xray-panel__top">
+              <span class="xray-panel__counter" id="xray-counter">X-RAY TAČKA 3 / 6</span>
+              <span class="xray-panel__metric" id="xray-metric">998 cc · 214 KS @ 13.500 · 122 Nm @ 10.500</span>
+            </div>
+            <div>
+              <h2 class="sr-only">Detalji izabrane X-Ray tačke</h2>
+              <h3 id="xray-title">90° V4 agregat &amp; titanijumski izduv</h3>
+              <p class="xray-panel__desc" id="xray-desc">
+                Kompaktni 90° V4 agregat sa neravnomernim redosledom paljenja i laganim titanijumskim izduvnim sistemom.
+              </p>
+            </div>
+            <div class="xray-panel__nav">
+              <div class="xray-panel__btns">
+                <button type="button" class="btn btn--secondary btn--sm" id="btn-xray-prev">← Prethodna</button>
+                <button type="button" class="btn btn--secondary btn--sm" id="btn-xray-next">Sledeća tačka →</button>
+              </div>
+              <a href="#specifikacije" class="btn btn--accent btn--sm">Puna tabela specifikacija</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Makro Galerija Detalja & Tastaturni Lightbox -->
+    <section class="section section--stone" id="detalji" aria-labelledby="gallery-heading">
+      <div class="container">
+        <div class="section-header reveal-item">
+          <span class="eyebrow">MAKRO INSPEKCIJA</span>
+          <h2 id="gallery-heading">Tri tačke inženjerske preciznosti</h2>
+          <p class="section-header__lead">
+            Svaki sklop na SOKO R-01 nastao je bez dekorativne plastike — kliknite na bilo koju studijsku fotografiju za uvećani pregled i tastaturnu navigaciju.
+          </p>
+        </div>
+
+        <div class="gallery-grid">
+          <article class="gallery-card reveal-item">
+            <div class="gallery-card__media">
+              <img
+                class="gallery-card__img"
+                src="./static/media/detail-v4-engine.webp"
+                alt="Makro fotografija 90° V4 agregata i titanijumskog izduvnog sistema motocikla SOKO R-01"
+                width="1024"
+                height="768"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+            <div class="gallery-card__body">
+              <span class="gallery-card__tag">998 CC · 214 KS · 14.800 O/MIN</span>
+              <h3>90° V4 agregat &amp; titanijumski izduv</h3>
+              <p class="gallery-card__text">
+                Četvorotaktni 90° V4 raspored pruža neravnomeran akustični potpis, snažan srednji opseg i linearni zamah do limitera.
+              </p>
+              <div class="gallery-card__footer">
+                <button type="button" class="btn btn--secondary btn--sm" data-lightbox-index="0">Uvećaj detalj</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="gallery-card reveal-item">
+            <div class="gallery-card__media">
+              <img
+                class="gallery-card__img"
+                src="./static/media/detail-cockpit-tft.webp"
+                alt="Pogled vozača na CNC trostruku stezaljku i minimalistički TFT telemetrijski kokpit SOKO R-01"
+                width="1024"
+                height="768"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+            <div class="gallery-card__body">
+              <span class="gallery-card__tag">6-OSNI IMU · 3 REŽIMA VOŽNJE</span>
+              <h3>CNC trostruka stezaljka &amp; TFT telemetrija</h3>
+              <p class="gallery-card__text">
+                Čitljiv instrument prikaz bez vizuelne buke: obrtaji, stepen prenosa, ugao nagiba i prag TC intervencije na jednom mestu.
+              </p>
+              <div class="gallery-card__footer">
+                <button type="button" class="btn btn--secondary btn--sm" data-lightbox-index="1">Uvećaj detalj</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="gallery-card reveal-item">
+            <div class="gallery-card__media">
+              <img
+                class="gallery-card__img"
+                src="./static/media/detail-aero-brake.webp"
+                alt="Detalj karbonskog aerodinamičkog krilca, bronzane USD viljuške i radijalnih kočionih klešta SOKO R-01"
+                width="1024"
+                height="768"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+            <div class="gallery-card__body">
+              <span class="gallery-card__tag">CDA 0,34 M² · USD VEŠANJE</span>
+              <h3>Karbonska aero krilca &amp; kočioni sklop</h3>
+              <p class="gallery-card__text">
+                Prednji aerodinamički profil stabilizuje točak na pravcu, dok monoblok radijalna klešta čuvaju osećaj na poluzi pod punim opterećenjem.
+              </p>
+              <div class="gallery-card__footer">
+                <button type="button" class="btn btn--secondary btn--sm" data-lightbox-index="2">Uvećaj detalj</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Zivi V4 Akusticni Dinamometar (Tamni Karbon Kokpit) -->
+    <section class="section section--dark surface-dark" id="dinamometar" aria-labelledby="dyno-heading">
+      <div class="container">
+        <div class="dyno-topbar">
+          <div>
+            <span class="eyebrow">ŽIVA AKUSTIKA I POGONSKI SKLOP</span>
+            <h2 id="dyno-heading">V4 Dinamometar &amp; 6-stepeni Quickshifter</h2>
+          </div>
+
+          <div class="dyno-topbar__controls">
+            <div class="seg-control" role="group" aria-label="Režim vožnje">
+              <button type="button" class="seg-control__btn" data-mode-btn="rain" aria-pressed="false">Kiša</button>
+              <button type="button" class="seg-control__btn" data-mode-btn="street" aria-pressed="true">Ulica</button>
+              <button type="button" class="seg-control__btn" data-mode-btn="track" aria-pressed="false">Staza</button>
+            </div>
+
+            <div class="audio-bar">
+              <button type="button" class="btn btn--dark btn--sm audio-toggle" id="btn-audio-toggle" aria-pressed="false">
+                Uključi V4 zvuk
+              </button>
+              <label for="dyno-audio-vol" class="sr-only">Jačina V4 zvuka</label>
+              <input
+                type="range"
+                id="dyno-audio-vol"
+                class="soko-range audio-bar__vol"
+                min="0"
+                max="100"
+                value="55"
+              >
+            </div>
+          </div>
+        </div>
+
+        <div class="dyno-grid">
+          <!-- Levo: Primarni SVG Instrument Klaster -->
+          <div class="cockpit-card">
+            <div class="shift-lights" aria-label="LED shift-light indikator obrtaja">
+              <span class="shift-led shift-led--green"></span>
+              <span class="shift-led shift-led--green"></span>
+              <span class="shift-led shift-led--green"></span>
+              <span class="shift-led shift-led--green"></span>
+              <span class="shift-led shift-led--amber"></span>
+              <span class="shift-led shift-led--amber"></span>
+              <span class="shift-led shift-led--amber"></span>
+              <span class="shift-led shift-led--amber"></span>
+              <span class="shift-led shift-led--red"></span>
+              <span class="shift-led shift-led--red"></span>
+            </div>
+
+            <div class="tach-stage">
+              <svg class="tach-svg" viewBox="0 0 300 265" role="img" aria-label="Analogni i digitalni V4 obrtomer od 0 do 15.000 o/min">
+                <circle class="tach-track" cx="150" cy="150" r="112.5" stroke-dasharray="471.24 706.86" transform="rotate(150 150 150)"/>
+                <circle class="tach-redzone" cx="150" cy="150" r="112.5" stroke-dasharray="31.4 706.86" transform="rotate(374 150 150)"/>
+                <circle class="tach-fill" id="tach-arc-fill" cx="150" cy="150" r="112.5" stroke-dasharray="471.24 706.86" stroke-dashoffset="425.7" transform="rotate(150 150 150)"/>
+
+                <text class="tach-tick-label" x="50" y="206" text-anchor="middle">0</text>
+                <text class="tach-tick-label" x="34" y="138" text-anchor="middle">3</text>
+                <text class="tach-tick-label" x="72" y="66" text-anchor="middle">6</text>
+                <text class="tach-tick-label" x="150" y="34" text-anchor="middle">9</text>
+                <text class="tach-tick-label" x="228" y="66" text-anchor="middle">12</text>
+                <text class="tach-tick-label tach-tick-label--red" x="256" y="186" text-anchor="middle">15k</text>
+
+                <g id="tach-needle-group" transform="rotate(-96.8 150 150)">
+                  <line class="tach-needle" x1="150" y1="150" x2="150" y2="54"/>
+                </g>
+                <circle class="tach-hub" cx="150" cy="150" r="9"/>
+
+                <rect class="tach-gear-box" x="122" y="176" width="56" height="50" rx="8"/>
+                <text class="tach-gear-text" id="tach-gear-text" x="150" y="214" text-anchor="middle">1</text>
+
+                <text class="tach-rpm-text" id="tach-rpm-text" x="150" y="128" text-anchor="middle">1.450</text>
+                <text class="tach-unit-text" x="150" y="106" text-anchor="middle">O/MIN · 90° V4</text>
+              </svg>
+            </div>
+
+            <div class="dyno-status-strip">
+              <span class="tc-pill" id="dyno-tc-pill">TC SPREMAN</span>
+              <div class="exhaust-meter">
+                <div class="exhaust-meter__head">
+                  <span>TEMPERATURA IZDUVA</span>
+                  <span class="exhaust-meter__val" id="dyno-exhaust-val">215 °C</span>
+                </div>
+                <svg class="exhaust-meter__svg" viewBox="0 0 200 10" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="exhaustGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#2DD4BF"/>
+                      <stop offset="55%" stop-color="#FBBF24"/>
+                      <stop offset="100%" stop-color="#E86A3B"/>
+                    </linearGradient>
+                  </defs>
+                  <rect x="0" y="0" width="200" height="10" rx="5" fill="#222832"/>
+                  <rect id="exhaust-bar-fill" x="0" y="0" width="24" height="10" rx="5" fill="url(#exhaustGrad)"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Desno: Telemetrijski KPI + Ručica gasa + Quickshifter -->
+          <div class="cockpit-card">
+            <div class="dyno-kpi-grid" aria-label="Trenutna telemetrija dinamometra">
+              <div class="dyno-kpi">
+                <span class="dyno-kpi__label">Brzina (km/h)</span>
+                <span class="dyno-kpi__val" id="dyno-speed">0</span>
+              </div>
+              <div class="dyno-kpi">
+                <span class="dyno-kpi__label">Snaga (KS)</span>
+                <span class="dyno-kpi__val dyno-kpi__val--copper" id="dyno-hp">0.0</span>
+              </div>
+              <div class="dyno-kpi">
+                <span class="dyno-kpi__label">Moment (Nm)</span>
+                <span class="dyno-kpi__val dyno-kpi__val--teal" id="dyno-nm">0.0</span>
+              </div>
+              <div class="dyno-kpi">
+                <span class="dyno-kpi__label">Izduv (°C)</span>
+                <span class="dyno-kpi__val" id="dyno-temp">215°</span>
+              </div>
+            </div>
+
+            <div class="throttle-box">
+              <div class="throttle-box__head">
+                <label for="dyno-throttle">Ručica gasa (otvor leptira)</label>
+                <span class="throttle-box__pct" id="dyno-throttle-pct">0%</span>
+              </div>
+              <input
+                type="range"
+                id="dyno-throttle"
+                class="soko-range"
+                min="0"
+                max="100"
+                step="1"
+                value="0"
+              >
+            </div>
+
+            <div class="shifter-row">
+              <button type="button" class="btn btn--dark shifter-btn" id="btn-gear-down">− Niži (Q)</button>
+              <button type="button" class="btn btn--dark-copper shifter-btn" id="btn-gear-up">+ Viši (E)</button>
+              <button type="button" class="btn btn--ghost-dark shifter-btn" id="btn-dyno-brake">Koči (Space)</button>
+            </div>
+
+            <div class="dyno-secondary-row">
+              <button type="button" class="btn btn--ghost-dark btn--sm" id="btn-dyno-reset">Reset na ler (N)</button>
+              <a href="#rezervacija" class="btn btn--accent btn--sm" data-sync-cta="dyno">Prenesi režim u rezervaciju →</a>
+            </div>
+
+            <div class="kbd-legend" aria-label="Tastaturne prečice dinamometra">
+              <span class="kbd-chip"><kbd>W</kbd> Gas</span>
+              <span class="kbd-chip"><kbd>E</kbd> Viši</span>
+              <span class="kbd-chip"><kbd>Q</kbd> Niži</span>
+              <span class="kbd-chip"><kbd>Space</kbd> Kočnica</span>
+              <span>(pauzirane u poljima forme)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Laboratorija Nagiba, G-Sile & Podesavanja Sasije -->
+    <section class="section" id="sasija" aria-labelledby="chassis-heading">
+      <div class="container">
+        <div class="section-header reveal-item">
+          <span class="eyebrow">TELEMETRIJA I DINAMIKA ŠASIJE</span>
+          <h2 id="chassis-heading">Laboratorija nagiba, Kamovog kruga i vešanja</h2>
+          <p class="section-header__lead">
+            Simulirajte ugao nagiba u krivini po jednačini θ = arctan(v² / (g · r)) na različitim podlogama i prilagodite šasiju i finalni prenos sopstvenoj masi.
+          </p>
+        </div>
+
+        <div class="lab-grid">
+          <!-- Leva kartica: Tamni Karbon Simulator Nagiba & Kamov Krug -->
+          <div class="lab-card-dark surface-dark reveal-item">
+            <div class="lab-card__head">
+              <h3>Nagib u krivini &amp; Kamov krug trenja</h3>
+              <span class="mono" id="lateral-g-readout">0.79 G</span>
+            </div>
+
+            <div class="surface-selector" role="group" aria-label="Izbor podloge i prijanjanja">
+              <button type="button" class="surface-btn" data-surface-btn="dry-asphalt" aria-pressed="true">
+                <span>Suv asfalt</span>
+                <span class="surface-btn__mu">μ 1.05</span>
+              </button>
+              <button type="button" class="surface-btn" data-surface-btn="wet-asphalt" aria-pressed="false">
+                <span>Vlažan asfalt</span>
+                <span class="surface-btn__mu">μ 0.68</span>
+              </button>
+              <button type="button" class="surface-btn" data-surface-btn="track-slick" aria-pressed="false">
+                <span>Staza slick</span>
+                <span class="surface-btn__mu">μ 1.32</span>
+              </button>
+            </div>
+
+            <div class="lean-kamm-pair">
+              <!-- Ziva vektorska silueta nagiba -->
+              <div class="svg-instrument">
+                <span class="svg-instrument__title">Ugao nagiba (θ)</span>
+                <svg class="lean-svg" viewBox="0 0 220 175" role="img" aria-label="Vektorska silueta nagiba motocikla u krivini">
+                  <line x1="20" y1="152" x2="200" y2="152" stroke="#636D7E" stroke-width="2"/>
+                  <line x1="110" y1="22" x2="110" y2="152" stroke="#2D3542" stroke-width="1.5" stroke-dasharray="4 4"/>
+                  <path d="M 48 152 A 62 62 0 0 1 172 152" fill="none" stroke="#2D3542" stroke-width="1.5"/>
+                  <text x="110" y="16" fill="#A8B1BF" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle">0°</text>
+                  <text x="166" y="76" fill="#A8B1BF" font-family="JetBrains Mono, monospace" font-size="10">45°</text>
+                  <g id="lean-bike-group" transform="rotate(38.4 110 148)">
+                    <!-- Zadnji pneumatik -->
+                    <rect x="101" y="118" width="18" height="32" rx="9" fill="#222832" stroke="#F3F5F8" stroke-width="2"/>
+                    <!-- Podram i rep -->
+                    <path d="M98 118 L104 76 L116 76 L122 118 Z" fill="#181C23" stroke="#E86A3B" stroke-width="2"/>
+                    <!-- Rezervoar i gornji oklop -->
+                    <path d="M94 76 Q110 58 126 76 L120 96 L100 96 Z" fill="#F3F5F8"/>
+                    <!-- Upravljac -->
+                    <line x1="84" y1="68" x2="136" y2="68" stroke="#2DD4BF" stroke-width="3.5" stroke-linecap="round"/>
+                    <!-- Kaciga vozaca -->
+                    <circle cx="110" cy="48" r="11" fill="#E86A3B" stroke="#111317" stroke-width="2"/>
+                  </g>
+                </svg>
+                <span class="svg-instrument__readout" id="lean-angle-readout">38.4°</span>
+              </div>
+
+              <!-- Kamov krug trenja -->
+              <div class="svg-instrument">
+                <span class="svg-instrument__title">Kamov krug trenja</span>
+                <svg class="kamm-svg" viewBox="0 0 200 200" role="img" aria-label="Kamov krug iskorišćenosti prijanjanja pneumatika">
+                  <circle cx="100" cy="100" r="74" fill="none" stroke="#F87171" stroke-width="1.5" stroke-dasharray="5 3"/>
+                  <circle cx="100" cy="100" r="62.9" fill="none" stroke="#FBBF24" stroke-width="1" stroke-dasharray="3 3"/>
+                  <circle cx="100" cy="100" r="37" fill="none" stroke="#2D3542" stroke-width="1"/>
+                  <line x1="20" y1="100" x2="180" y2="100" stroke="#2D3542" stroke-width="1"/>
+                  <line x1="100" y1="20" x2="100" y2="180" stroke="#2D3542" stroke-width="1"/>
+                  <text x="100" y="14" fill="#A8B1BF" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">KOČENJE</text>
+                  <text x="100" y="194" fill="#A8B1BF" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">UBRZANJE</text>
+                  <text x="184" y="96" fill="#A8B1BF" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="end">μ·g</text>
+                  <line id="kamm-vector-line" class="kamm-vector" x1="100" y1="100" x2="155" y2="100"/>
+                  <circle id="kamm-vector-dot" class="kamm-dot" cx="155" cy="100" r="6"/>
+                </svg>
+                <span class="svg-instrument__readout" id="kamm-grip-readout">75% (μ 1.05)</span>
+              </div>
+            </div>
+
+            <div class="slider-stack slider-stack--two">
+              <div class="slider-item">
+                <div class="slider-item__head">
+                  <label for="corner-speed-range">Brzina u krivini</label>
+                  <span class="slider-item__val" id="corner-speed-val">110 km/h</span>
+                </div>
+                <input type="range" id="corner-speed-range" class="soko-range" min="30" max="220" step="1" value="110">
+              </div>
+
+              <div class="slider-item">
+                <div class="slider-item__head">
+                  <label for="corner-radius-range">Radijus krivine</label>
+                  <span class="slider-item__val" id="corner-radius-val">120 m</span>
+                </div>
+                <input type="range" id="corner-radius-range" class="soko-range" min="30" max="300" step="5" value="120">
+              </div>
+            </div>
+
+            <div class="traction-banner" id="traction-alert-banner" data-state="nominal" role="status" aria-live="polite">
+              Nominalna rezerva prijanjanja — stabilan prolazak kroz krivinu.
+            </div>
+          </div>
+
+          <!-- Desna kartica: Rider Setup Tuner & HiDPI Canvas Dyno Grafik -->
+          <div class="lab-card-light reveal-item">
+            <div class="lab-card__head">
+              <h3>Rider Setup Tuner &amp; Dyno HP/Nm kriva</h3>
+              <a href="#rezervacija" class="btn btn--secondary btn--sm" data-sync-cta="chassis">Sačuvaj u rezervaciji →</a>
+            </div>
+
+            <div class="slider-stack slider-stack--two">
+              <div class="slider-item">
+                <div class="slider-item__head">
+                  <label for="setup-mass">Masa vozača</label>
+                  <span class="slider-item__val" id="setup-mass-val">82 kg</span>
+                </div>
+                <input type="range" id="setup-mass" class="soko-range" min="55" max="125" step="1" value="82">
+              </div>
+
+              <div class="slider-item">
+                <div class="slider-item__head">
+                  <label for="setup-preload">Predopterećenje (Preload)</label>
+                  <span class="slider-item__val" id="setup-preload-val">7 mm</span>
+                </div>
+                <input type="range" id="setup-preload" class="soko-range" min="0" max="15" step="1" value="7">
+              </div>
+
+              <div class="slider-item">
+                <div class="slider-item__head">
+                  <label for="setup-rebound">Prigušenje povrata (Rebound)</label>
+                  <span class="slider-item__val" id="setup-rebound-val">10 klik.</span>
+                </div>
+                <input type="range" id="setup-rebound" class="soko-range" min="1" max="20" step="1" value="10">
+              </div>
+
+              <div class="slider-item">
+                <div class="slider-item__head">
+                  <label for="setup-sprocket">Zadnji lančanik</label>
+                  <span class="slider-item__val" id="setup-sprocket-val">16 / 42T</span>
+                </div>
+                <input type="range" id="setup-sprocket" class="soko-range" min="40" max="45" step="1" value="42">
+              </div>
+            </div>
+
+            <div class="tuner-kpi-grid" aria-label="Izračunate performanse i sag vešanja">
+              <div class="tuner-kpi">
+                <span class="tuner-kpi__label">0–100 km/h</span>
+                <span class="tuner-kpi__val" id="kpi-0-100">2.98 s</span>
+              </div>
+              <div class="tuner-kpi">
+                <span class="tuner-kpi__label">0–200 km/h</span>
+                <span class="tuner-kpi__val" id="kpi-0-200">7.32 s</span>
+              </div>
+              <div class="tuner-kpi">
+                <span class="tuner-kpi__label">Vmax</span>
+                <span class="tuner-kpi__val" id="kpi-vmax">299.4 km/h</span>
+              </div>
+              <div class="tuner-kpi">
+                <span class="tuner-kpi__label">Statički / Rider Sag</span>
+                <span class="tuner-kpi__val" id="kpi-sag">12.1 / 32.4 mm</span>
+                <span class="tuner-kpi__sub" id="kpi-sag-balance">Optimalno</span>
+              </div>
+            </div>
+
+            <div class="dyno-chart-wrap">
+              <div class="dyno-chart-legend">
+                <div class="legend-items">
+                  <span class="legend-dot legend-dot--hp">Snaga (KS)</span>
+                  <span class="legend-dot legend-dot--nm">Moment (Nm)</span>
+                </div>
+                <span id="dyno-peak-label">Režim Ulica: 192.6 KS / 109.8 Nm</span>
+              </div>
+              <canvas
+                id="dyno-chart"
+                class="dyno-canvas"
+                width="600"
+                height="260"
+                role="img"
+                aria-label="Dyno krive snage u konjskim snagama i obrtnog momenta u njutn-metrima"
+              ></canvas>
+            </div>
+
+            <div class="server-verify-row">
+              <button type="button" class="btn btn--accent btn--sm" id="btn-verify-physics" hidden>
+                Verifikuj proračun na serveru
+              </button>
+              <span class="server-verify-msg" id="server-verify-msg" aria-live="polite"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Tehnicke Specifikacije -->
+    <section class="section section--stone" id="specifikacije" aria-labelledby="specs-heading">
+      <div class="container">
+        <div class="section-header reveal-item">
+          <span class="eyebrow">INŽENJERSKI LIST</span>
+          <h2 id="specs-heading">Tehničke specifikacije SOKO R-01</h2>
+        </div>
+
+        <div class="specs-grid">
+          <article class="spec-card spec-card--copper reveal-item">
+            <h3>Pogonski sklop</h3>
+            <dl class="spec-list">
+              <div class="spec-list__row"><dt>Konfiguracija</dt><dd>998 cc, 90° V4, vodeno hlađen</dd></div>
+              <div class="spec-list__row"><dt>Maksimalna snaga</dt><dd>214 KS (157,4 kW) @ 13.500 o/min</dd></div>
+              <div class="spec-list__row"><dt>Maksimalni moment</dt><dd>122 Nm @ 10.500 o/min</dd></div>
+              <div class="spec-list__row"><dt>Elektronski limiter</dt><dd>14.800 o/min (crvena zona 14.500)</dd></div>
+              <div class="spec-list__row"><dt>Menjač</dt><dd>6-stepeni sa dvosmernim quickshifterom</dd></div>
+              <div class="spec-list__row"><dt>Finalni prenos</dt><dd>16 / 42T (podesivo 40T–45T)</dd></div>
+            </dl>
+          </article>
+
+          <article class="spec-card reveal-item">
+            <h3>Šasija, masa i vešanje</h3>
+            <dl class="spec-list">
+              <div class="spec-list__row"><dt>Suva masa</dt><dd>176 kg</dd></div>
+              <div class="spec-list__row"><dt>Masa sa tečnostima</dt><dd>194 kg</dd></div>
+              <div class="spec-list__row"><dt>Konstrukcija rama</dt><dd>Aluminijum + samonoseći karbonski rep</dd></div>
+              <div class="spec-list__row"><dt>Prednje vešanje</dt><dd>USD viljuška, potpuno podesiva</dd></div>
+              <div class="spec-list__row"><dt>Zadnje vešanje</dt><dd>Jednostrana viljuška (Preload 0–15 mm)</dd></div>
+              <div class="spec-list__row"><dt>Prigušenje povrata</dt><dd>20 preciznih klikova</dd></div>
+            </dl>
+          </article>
+
+          <article class="spec-card spec-card--teal reveal-item">
+            <h3>Aerodinamika, točkovi i kočnice</h3>
+            <dl class="spec-list">
+              <div class="spec-list__row"><dt>Čeoni otpor (CdA)</dt><dd>0,34 m²</dd></div>
+              <div class="spec-list__row"><dt>Aero paket</dt><dd>Integrisana karbonska krilca</dd></div>
+              <div class="spec-list__row"><dt>Prednje kočnice</dt><dd>Radijalna monoblok klešta</dd></div>
+              <div class="spec-list__row"><dt>Zadnji pneumatik</dt><dd>200/55 ZR17 (r = 0,318 m)</dd></div>
+              <div class="spec-list__row"><dt>Stepen prenosa snage</dt><dd>η = 0,91 na zadnjem točku</dd></div>
+            </dl>
+          </article>
+
+          <article class="spec-card reveal-item">
+            <h3>Elektronika i bezbednosni sloj</h3>
+            <dl class="spec-list">
+              <div class="spec-list__row"><dt>Režimi vožnje</dt><dd>Kiša (72%) · Ulica (90%) · Staza (100%)</dd></div>
+              <div class="spec-list__row"><dt>Inercijalna jedinica</dt><dd>6-osni IMU + dinamički TC</dd></div>
+              <div class="spec-list__row"><dt>Instrument tabla</dt><dd>Minimalistički TFT kokpit</dd></div>
+              <div class="spec-list__row"><dt>Lokalni trezor</dt><dd>Web Crypto PBKDF2 + AES-256-GCM</dd></div>
+              <div class="spec-list__row"><dt>Verifikacija propusnice</dt><dd>HMAC-SHA256 (u API režimu)</dd></div>
+            </dl>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Rezervacija & Kriptografski Rider Trezor -->
+    <section class="section" id="rezervacija" aria-labelledby="booking-heading">
+      <div class="container">
+        <div class="section-header reveal-item">
+          <span class="eyebrow">ZAKAZIVANJE I KRIPTOGRAFSKI TREZOR</span>
+          <h2 id="booking-heading">Rezervišite studijsku prezentaciju ili sačuvajte podešavanje</h2>
+          <p class="section-header__lead">
+            Vaša izabrana završna obrada, režim vožnje i podešavanje šasije automatski se prenose u zahtev i lokalni šifrovani trezor.
+          </p>
+        </div>
+
+        <!-- Traka zive sinhronizacije konfiguracije -->
+        <div class="config-sync-bar" id="booking-config-summary" aria-label="Aktivna konfiguracija motocikla za rezervaciju">
+          <span class="config-sync-bar__title">Aktivna konfiguracija:</span>
+          <span class="config-chip">Obrada: <strong id="sync-finish">Titanijum Alabaster</strong></span>
+          <span class="config-chip">Režim: <strong id="sync-mode">Ulica</strong></span>
+          <span class="config-chip">Vozač: <strong id="sync-mass">82 kg</strong></span>
+          <span class="config-chip">Preload: <strong id="sync-preload">7 mm</strong></span>
+          <span class="config-chip">Rebound: <strong id="sync-rebound">10</strong></span>
+          <span class="config-chip">Lančanik: <strong id="sync-sprocket">42T</strong></span>
+        </div>
+
+        <!-- Dual-Mode Transparentni Baner -->
+        <div class="mode-banner" id="booking-mode-banner" data-mode="demo" role="status" aria-live="polite">
+          <p class="mode-banner__text" id="booking-mode-text">
+            Simulacioni demo režim — podaci se ne šalju na eksterni server; ne unosite stvarne lične podatke. Validacija, SHA-256 demo propusnica i lokalni Web Crypto Rider Trezor rade u pregledaču.
+          </p>
+          <button type="button" class="btn btn--secondary btn--sm" id="btn-fill-demo">Popuni bezbedne demo podatke</button>
+        </div>
+
+        <div class="booking-grid">
+          <!-- Leva kolona: Forma za rezervaciju -->
+          <div class="booking-card">
+            <form class="booking-form" id="booking-form" novalidate>
+              <!-- Anti-bot honeypot sakriven CSS klasom (nula inline stilova) -->
+              <div class="sr-honeypot" aria-hidden="true">
+                <label for="booking-website">Veb-sajt (ostaviti prazno)</label>
+                <input type="text" id="booking-website" name="website" tabindex="-1" autocomplete="off">
+              </div>
+
+              <div class="booking-form__row">
+                <div class="field">
+                  <label class="field__label" for="booking-fullname">Ime i prezime *</label>
+                  <input
+                    class="field__input"
+                    type="text"
+                    id="booking-fullname"
+                    name="full_name"
+                    required
+                    minlength="2"
+                    maxlength="80"
+                    autocomplete="name"
+                    aria-describedby="err-fullname"
+                  >
+                  <span class="field__error" id="err-fullname" role="alert"></span>
+                </div>
+
+                <div class="field">
+                  <label class="field__label" for="booking-email">Email adresa *</label>
+                  <input
+                    class="field__input"
+                    type="email"
+                    id="booking-email"
+                    name="email"
+                    required
+                    maxlength="254"
+                    autocomplete="email"
+                    aria-describedby="err-email"
+                  >
+                  <span class="field__error" id="err-email" role="alert"></span>
+                </div>
+              </div>
+
+              <div class="booking-form__row">
+                <div class="field">
+                  <label class="field__label" for="booking-phone">Telefon *</label>
+                  <input
+                    class="field__input"
+                    type="tel"
+                    id="booking-phone"
+                    name="phone"
+                    required
+                    autocomplete="tel"
+                    aria-describedby="hint-phone err-phone"
+                  >
+                  <span class="field__hint" id="hint-phone">6 do 15 cifara, npr. +381 64 123 4567</span>
+                  <span class="field__error" id="err-phone" role="alert"></span>
+                </div>
+
+                <div class="field">
+                  <label class="field__label" for="booking-session">Tip termina *</label>
+                  <select class="field__select" id="booking-session" name="session_type" required aria-describedby="err-session">
+                    <option value="studio-presentation">Studijska prezentacija</option>
+                    <option value="test-ride">Test vožnja na poligonu</option>
+                    <option value="chassis-consultation">Konsultacija za podešavanje šasije</option>
+                  </select>
+                  <span class="field__error" id="err-session" role="alert"></span>
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="booking-date">Željeni datum (opciono)</label>
+                <input
+                  class="field__input"
+                  type="date"
+                  id="booking-date"
+                  name="preferred_date"
+                  min="2025-01-01"
+                  max="2035-12-31"
+                  aria-describedby="err-date"
+                >
+                <span class="field__error" id="err-date" role="alert"></span>
+              </div>
+
+              <div class="field">
+                <div class="field__label-row">
+                  <label class="field__label" for="booking-notes">Napomena za inženjerski tim (opciono)</label>
+                  <span class="char-counter" id="booking-notes-counter">0 / 400</span>
+                </div>
+                <textarea
+                  class="field__textarea"
+                  id="booking-notes"
+                  name="notes"
+                  maxlength="400"
+                  aria-describedby="hint-notes err-notes"
+                ></textarea>
+                <span class="field__hint" id="hint-notes">Jednolinijski unos bez preloma reda (maks. 400 znakova).</span>
+                <span class="field__error" id="err-notes" role="alert"></span>
+              </div>
+
+              <div class="field">
+                <div class="consent-row">
+                  <input type="checkbox" id="booking-consent" name="consent" required aria-describedby="err-consent">
+                  <label for="booking-consent">
+                    Saglasan/na sam sa uslovima obrade podataka opisanim u dokumentu
+                    <a href="./politika-privatnosti.html">Politika privatnosti</a>. *
+                  </label>
+                </div>
+                <span class="field__error" id="err-consent" role="alert"></span>
+              </div>
+
+              <div class="form-status" id="booking-form-status" role="status" aria-live="polite" hidden></div>
+
+              <button type="submit" class="btn btn--primary btn--full" id="booking-submit-btn">
+                Generiši demo propusnicu
+              </button>
+            </form>
+          </div>
+
+          <!-- Desna kolona: Digitalna Propusnica + Rider Trezor -->
+          <div class="crypto-column surface-dark">
+            <!-- Digitalna Propusnica & Verifikator -->
+            <div class="crypto-panel">
+              <div class="crypto-panel__head">
+                <h3>Digitalna propusnica</h3>
+                <span class="status-badge" id="pass-status-badge">Čeka unos</span>
+              </div>
+
+              <p class="field__hint" id="pass-empty-note">
+                Nakon slanja rezervacije ovde se prikazuje jedinstveni kod, SHA-256 otisak konfiguracije i kriptografski potpis za proveru integriteta.
+              </p>
+
+              <div class="pass-card" id="pass-card" hidden>
+                <div class="pass-row">
+                  <span class="pass-row__k">Kod</span>
+                  <span class="pass-row__v" id="pass-code">—</span>
+                </div>
+                <div class="pass-row">
+                  <span class="pass-row__k">UTC vreme</span>
+                  <span class="pass-row__v" id="pass-time">—</span>
+                </div>
+                <div class="pass-row">
+                  <span class="pass-row__k">Konfiguracija</span>
+                  <span class="pass-row__v" id="pass-config">—</span>
+                </div>
+                <div class="pass-row">
+                  <span class="pass-row__k">SHA-256 otisak</span>
+                  <span class="pass-row__v" id="pass-sha">—</span>
+                </div>
+                <div class="pass-row">
+                  <span class="pass-row__k">Potpis</span>
+                  <span class="pass-row__v" id="pass-sig">—</span>
+                </div>
+                <button type="button" class="btn btn--dark btn--sm" id="btn-copy-sig">Kopiraj potpis</button>
+              </div>
+
+              <form id="verify-pass-form" class="booking-form" novalidate>
+                <div class="field">
+                  <label class="field__label" for="verify-code">Provera propusnice — Kod</label>
+                  <input class="field__input mono" type="text" id="verify-code" placeholder="SOKO-20261225-XXXXXX" autocomplete="off">
+                </div>
+                <div class="field">
+                  <label class="field__label" for="verify-sig">Potpis (64 hex znaka)</label>
+                  <input class="field__input mono" type="text" id="verify-sig" placeholder="64-znakovan heksadecimalni potpis" autocomplete="off">
+                </div>
+                <button type="submit" class="btn btn--ghost-dark btn--sm">Proveri integritet propusnice</button>
+                <div class="vault-msg" id="verify-result" role="status" aria-live="polite">
+                  Unesite kod i potpis za proveru autentičnosti bez izlaganja ličnih podataka.
+                </div>
+              </form>
+            </div>
+
+            <!-- Kriptografski Rider Trezor (Web Crypto PBKDF2 + AES-GCM) -->
+            <div class="crypto-panel">
+              <div class="crypto-panel__head">
+                <h3>Kriptografski Rider Trezor</h3>
+                <span class="status-badge" id="vault-status-badge">Prazan</span>
+              </div>
+              <p class="field__hint">
+                Zaključajte svoju završnu obradu i podešavanje šasije lokalno u pregledaču (PBKDF2 210k + AES-256-GCM). PIN nikada ne napušta vaš uređaj.
+              </p>
+
+              <div class="field">
+                <label class="field__label" for="vault-pin">Lokalni PIN / lozinka (min. 6 znakova)</label>
+                <input
+                  class="field__input"
+                  type="password"
+                  id="vault-pin"
+                  minlength="6"
+                  autocomplete="new-password"
+                >
+              </div>
+
+              <div class="vault-actions">
+                <button type="button" class="btn btn--dark-copper btn--sm" id="btn-vault-save">Šifruj i sačuvaj</button>
+                <button type="button" class="btn btn--dark btn--sm" id="btn-vault-unlock">Otključaj i učitaj</button>
+              </div>
+              <button type="button" class="btn btn--ghost-dark btn--sm" id="btn-vault-clear">Obriši lokalni trezor</button>
+
+              <div class="hash-box" id="vault-integrity-hash">Nema sačuvanog šifrovanog zapisa.</div>
+              <div class="vault-msg" id="vault-msg" role="status" aria-live="polite">
+                Trezor je spreman za lokalno šifrovanje.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8. Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <span class="footer-brand">
+            <img src="./static/media/favicon.svg" alt="" width="24" height="24">
+            <span>SOKO <span class="footer-brand__slash">//</span> R-01</span>
+          </span>
+          <p class="footer-text">
+            Inženjerski moto atelje posvećen 90° V4 mehanici, aerodinamici vazdušnog tunela i preciznoj telemetriji šasije.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Navigacija</h3>
+          <ul class="footer-links">
+            <li><a href="#atelje">Atelje &amp; Konfigurator</a></li>
+            <li><a href="#detalji">Makro detalji</a></li>
+            <li><a href="#dinamometar">V4 Dinamometar</a></li>
+            <li><a href="#sasija">Laboratorija šasije</a></li>
+            <li><a href="#specifikacije">Tehničke specifikacije</a></li>
+            <li><a href="#rezervacija">Rezervacija i Rider Trezor</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Transparentnost i bezbednost</h3>
+          <p class="footer-text">
+            Zakazivanje studijske prezentacije i tehničkih konsultacija vrši se isključivo putem formulara na stranici dok zvanični javni kontakti ateljea ne budu potvrđeni za produkciju.
+          </p>
+          <ul class="footer-links">
+            <li><a href="./politika-privatnosti.html">Politika privatnosti</a></li>
+          </ul>
+          <button type="button" class="btn btn--ghost-dark btn--sm" id="footer-open-security">
+            Otvori „Štit &amp; Integritet“
+          </button>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="current-year">2026</span> SOKO R-01 — Akustični &amp; Telemetrijski Moto Atelier.</span>
+        <span>Bez analitičkih trekera i reklamnih kolačića trećih strana.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Tastaturni Lightbox Dijalog -->
+  <div class="lightbox" id="gallery-lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+    <div class="lightbox__dialog" id="lightbox-dialog">
+      <div class="lightbox__header">
+        <span class="lightbox__counter" id="lightbox-counter">1 / 3</span>
+        <button type="button" class="btn btn--ghost-dark btn--sm" id="lightbox-close" aria-label="Zatvori uvećani prikaz">
+          Zatvori (Esc) ×
+        </button>
+      </div>
+      <figure class="lightbox__figure">
+        <img class="lightbox__img" id="lightbox-img" src="./static/media/detail-v4-engine.webp" alt="" width="1024" height="768">
+        <figcaption class="lightbox__caption">
+          <span class="lightbox__tag" id="lightbox-tag"></span>
+          <h3 id="lightbox-title">Makro detalj</h3>
+          <p class="lightbox__desc" id="lightbox-desc"></p>
+        </figcaption>
+      </figure>
+      <div class="lightbox__controls">
+        <button type="button" class="btn btn--dark btn--sm" id="lightbox-prev">← Prethodna</button>
+        <button type="button" class="btn btn--dark btn--sm" id="lightbox-next">Sledeća →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. Stit & Integritet Slide-Over Drawer -->
+  <div class="drawer-backdrop" id="security-drawer-backdrop" hidden>
+    <aside
+      class="security-drawer"
+      id="security-drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="security-drawer-title"
+    >
+      <div class="security-drawer__header">
+        <div class="security-drawer__title-group">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="2" aria-hidden="true">
+            <path d="M12 3l7 3v5c0 5-3.2 8.7-7 10-3.8-1.3-7-5-7-10V6l7-3z"/>
+            <path d="M9.5 12.2l1.8 1.8 3.6-3.8"/>
+          </svg>
+          <h2 id="security-drawer-title">Štit &amp; Integritet</h2>
+        </div>
+        <button type="button" class="btn btn--ghost-dark btn--sm" id="close-security-drawer" aria-label="Zatvori bezbednosni inspektor">
+          Zatvori ×
+        </button>
+      </div>
+
+      <div class="security-drawer__body">
+        <div class="sec-block">
+          <span class="sec-block__title">Aktivni režim izvršavanja</span>
+          <div>
+            <span class="status-badge status-badge--warn" id="sec-mode-badge">STATIČNI DEMO REŽIM</span>
+          </div>
+          <p class="field__hint" id="sec-mode-desc">
+            Provera okruženja je u toku...
+          </p>
+        </div>
+
+        <div class="sec-block">
+          <span class="sec-block__title">Aktivne CSP i HTTP politike</span>
+          <ul class="sec-list">
+            <li><span>CSP script-src 'self' (bez unsafe-inline)</span><span class="sec-list__ok">AKTIVNO</span></li>
+            <li><span>Zabrana object-src i base-uri zaključan</span><span class="sec-list__ok">AKTIVNO</span></li>
+            <li><span>Bezbedan DOM (isključivo textContent i createElement)</span><span class="sec-list__ok">AKTIVNO</span></li>
+            <li><span>Deljeni validacioni ugovor (telefon 6–15 cifara)</span><span class="sec-list__ok">AKTIVNO</span></li>
+            <li><span>Zaštita od CRLF injekcija i 16 KB API limit</span><span class="sec-list__ok">AKTIVNO</span></li>
+          </ul>
+        </div>
+
+        <div class="sec-block">
+          <span class="sec-block__title">Klijentski klizni Rate-Limiter</span>
+          <div class="pass-row">
+            <span class="pass-row__k">Preostali budžet (60 s)</span>
+            <span class="pass-row__v" id="sec-rate-count">10 / 10 dostupno</span>
+          </div>
+          <meter class="rate-meter" id="sec-rate-meter" min="0" max="10" low="3" optimum="10" value="10"></meter>
+        </div>
+
+        <div class="sec-block">
+          <span class="sec-block__title">Kriptografski otisak konfiguracije (SHA-256)</span>
+          <div class="hash-box" id="sec-config-hash">Računam otisak...</div>
+          <div class="pass-row">
+            <span class="pass-row__k">Rider Trezor</span>
+            <span class="pass-row__v" id="sec-vault-hash">Trezor je prazan</span>
+          </div>
+        </div>
+
+        <div class="sec-block">
+          <span class="sec-block__title">XSS Sanitizacija — Živi test</span>
+          <div class="field">
+            <label class="field__label" for="sec-xss-input">Test unos</label>
+            <input
+              class="field__input mono"
+              type="text"
+              id="sec-xss-input"
+              placeholder="Unesite HTML/skript test niz"
+            >
+          </div>
+          <button type="button" class="btn btn--dark btn--sm" id="btn-test-xss">Proveri sanitizaciju</button>
+          <div class="xss-output" id="sec-xss-output" aria-live="polite"></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script type="module" src="./static/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <title>Politika privatnosti — SOKO R-01 Moto Atelier</title>
+  <meta name="description" content="Transparentna politika privatnosti za SOKO R-01: obrada rezervacija u API režimu, lokalno Web Crypto šifrovanje u Demo režimu i nulto praćenje trećih strana.">
+  <link rel="canonical" href="https://azartoz.github.io/soko-r01/politika-privatnosti.html">
+  <meta name="theme-color" content="#F4F2ED">
+
+  <link rel="icon" type="image/svg+xml" href="./static/media/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&subset=latin-ext&display=swap">
+
+  <link rel="stylesheet" href="./static/css/tokens.css">
+  <link rel="stylesheet" href="./static/css/base.css">
+  <link rel="stylesheet" href="./static/css/atelier.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Preskoči na sadržaj</a>
+
+  <header class="legal-header">
+    <div class="container legal-header__inner">
+      <a class="brand-mark" href="./index.html">
+        <img class="brand-mark__icon" src="./static/media/favicon.svg" alt="" width="28" height="28">
+        <span>SOKO <span class="brand-mark__slash">//</span> R-01</span>
+      </a>
+      <a class="btn btn--secondary btn--sm" href="./index.html">← Nazad na SOKO R-01</a>
+    </div>
+  </header>
+
+  <main class="legal-main" id="main-content">
+    <div class="container container--narrow">
+      <article class="legal-card">
+        <header>
+          <span class="eyebrow">TRANSPARENTNOST I ZAŠTITA PODATAKA</span>
+          <h1>Politika privatnosti i zaštite podataka</h1>
+          <p class="field__hint">Poslednje ažuriranje: 25. decembar 2026.</p>
+        </header>
+
+        <div class="legal-callout" role="note">
+          <strong>Status rukovaoca pre produkcionog lansiranja:</strong> Zvanični pravni naziv rukovaoca, sedište ateljea i kontakt adresa za zahteve u vezi sa privatnošću unose se neposredno pre produkcionog prikupljanja stvarnih rezervacija. U statičnom demo pregledu ne unosite stvarne lične podatke.
+        </div>
+
+        <section class="legal-section">
+          <h2>1. Obrada podataka u punom API režimu</h2>
+          <p>
+            Kada je aplikacija povezana na produkcioni FastAPI server i korisnik dobrovoljno pošalje formular u sekciji rezervacije, obrađuju se isključivo podaci neophodni za organizaciju termina:
+          </p>
+          <ul>
+            <li>Ime i prezime, email adresa i broj telefona.</li>
+            <li>Izabrani tip termina, željeni datum i opciona napomena.</li>
+            <li>Tehnička konfiguracija motocikla (završna obrada, režim vožnje, masa vozača, preload, rebound i zadnji lančanik).</li>
+          </ul>
+          <p>
+            Podaci se skladište u lokalnoj SQLite bazi putem parametrizovanih upita radi zaštite od neovlašćenog pristupa i SQL injekcija. Korisniku se izdaje HMAC-SHA256 potpisana digitalna propusnica; javna provera propusnice potvrđuje samo validnost koda i konfiguraciju motocikla i nikada ne vraća lične kontakt podatke.
+          </p>
+        </section>
+
+        <section class="legal-section">
+          <h2>2. Rad u statičnom Demo režimu i Rider Trezoru</h2>
+          <p>
+            Kada je stranica otvorena kao statični demo pregled bez aktivnog backend servera, nijedan podatak iz formulara se ne šalje putem mreže niti se beleži na eksternim serverima.
+          </p>
+          <p>
+            Funkcija <strong>Kriptografski Rider Trezor</strong> koristi ugrađeni <strong>Web Crypto API</strong> vašeg pregledača (derivacija ključa putem PBKDF2-SHA256 i šifrovanje algoritmom AES-256-GCM) kako bi sačuvala tehničko podešavanje motocikla isključivo u lokalnom skladištu vašeg uređaja (<code>localStorage</code>). Korisnički PIN se nikada ne šalje niti pamti van memorije trenutne akcije, a zapis možete trajno obrisati jednim klikom na dugme <em>Obriši lokalni trezor</em>.
+          </p>
+        </section>
+
+        <section class="legal-section">
+          <h2>3. Kolačići, analitika i treće strane</h2>
+          <ul>
+            <li>Aplikacija ne postavlja marketinške niti analitičke kolačiće trećih strana.</li>
+            <li>Ne koriste se eksterni trekeri (kao što su Google Analytics, Meta Pixel ili oglašivačke skripte).</li>
+            <li>Primenjuje se stroga Content-Security-Policy politika koja zabranjuje učitavanje neovlašćenih eksternih skripti.</li>
+          </ul>
+        </section>
+
+        <section class="legal-section">
+          <h2>4. Vaša prava</h2>
+          <p>
+            U produkcionom režimu imate pravo da zatražite uvid, ispravku ili trajno brisanje podataka povezanih sa vašim kodom rezervacije, kao i opoziv date saglasnosti. Zvanični kontakt za ostvarivanje ovih prava biće javno objavljen na ovoj stranici pre početka produkcionog rada ateljea.
+          </p>
+        </section>
+
+        <div>
+          <a class="btn btn--primary" href="./index.html#rezervacija">Povratak na konfigurator i rezervaciju</a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© <span id="current-year">2026</span> SOKO R-01 — Akustični &amp; Telemetrijski Moto Atelier.</span>
+        <a href="./index.html">Nazad na glavnu stranicu</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./static/js/main.js"></script>
+</body>
+</html>

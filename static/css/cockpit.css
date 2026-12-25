@@ -1,0 +1,849 @@
+/* SOKO R-01 — Carbon Cockpit Layer: V4 Dinamometar, Laboratorija Nagiba & Sasije, Stit & Integritet Drawer */
+
+/* === 3. Zivi V4 Akusticni Dinamometar (#dinamometar) === */
+.dyno-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.dyno-topbar__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* Segmented Control (Rezim voznje & Podloga) */
+.seg-control {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-dark-surface);
+  border: 1px solid var(--color-dark-border);
+  gap: 4px;
+}
+
+.seg-control__btn {
+  min-height: 44px;
+  padding: 0.45rem 0.9rem;
+  border-radius: 6px;
+  border: none;
+  background-color: transparent;
+  color: var(--color-dark-muted);
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: background-color var(--dur-micro) var(--ease-standard), color var(--dur-micro) var(--ease-standard);
+}
+
+.seg-control__btn:hover {
+  color: var(--color-dark-text);
+  background-color: var(--color-dark-elevated);
+}
+
+.seg-control__btn[aria-pressed="true"] {
+  background-color: var(--color-primary-dark);
+  color: var(--color-primary-dark-ink);
+}
+
+.seg-control--teal .seg-control__btn[aria-pressed="true"] {
+  background-color: var(--color-accent-dark);
+  color: var(--color-accent-dark-ink);
+}
+
+/* Audio Kontrole */
+.audio-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-dark-surface);
+  border: 1px solid var(--color-dark-border);
+}
+
+.audio-bar__vol {
+  width: 92px;
+}
+
+.audio-toggle[aria-pressed="true"] {
+  background-color: var(--color-accent-dark);
+  color: var(--color-accent-dark-ink);
+  border-color: var(--color-accent-dark);
+}
+
+/* Glavni 2-kolonski Kokpit Grid */
+.dyno-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 960px) {
+  .dyno-grid {
+    grid-template-columns: 7fr 5fr;
+  }
+}
+
+.cockpit-card {
+  background-color: var(--color-dark-surface);
+  border: 1px solid var(--color-dark-border);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.1rem, 2.5vw, 1.6rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+/* LED Shift-Light Traka */
+.shift-lights {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.shift-led {
+  height: 10px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-dark-elevated);
+  border: 1px solid var(--color-dark-border);
+  transition: background-color 60ms linear;
+}
+
+.shift-led--green.is-lit {
+  background-color: var(--color-dark-success);
+  border-color: var(--color-dark-success);
+}
+
+.shift-led--amber.is-lit {
+  background-color: var(--color-dark-warning);
+  border-color: var(--color-dark-warning);
+}
+
+.shift-led--red.is-lit {
+  background-color: var(--color-dark-error);
+  border-color: var(--color-dark-error);
+}
+
+.shift-led--red.is-flash {
+  background-color: #FFFFFF;
+  border-color: var(--color-dark-error);
+}
+
+/* Radialni SVG Obrtomer */
+.tach-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  justify-items: center;
+  gap: 0.75rem;
+}
+
+.tach-svg {
+  width: min(340px, 100%);
+  height: auto;
+}
+
+.tach-track {
+  fill: none;
+  stroke: var(--color-dark-elevated);
+  stroke-width: 14;
+  stroke-linecap: round;
+}
+
+.tach-redzone {
+  fill: none;
+  stroke: rgba(248, 113, 113, 0.35);
+  stroke-width: 14;
+  stroke-linecap: butt;
+}
+
+.tach-fill {
+  fill: none;
+  stroke: var(--color-primary-dark);
+  stroke-width: 14;
+  stroke-linecap: round;
+}
+
+.tach-tick-label {
+  fill: var(--color-dark-muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.tach-tick-label--red {
+  fill: var(--color-dark-error);
+  font-weight: 600;
+}
+
+.tach-needle {
+  stroke: var(--color-dark-text);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.tach-hub {
+  fill: var(--color-primary-dark);
+  stroke: var(--color-dark-bg);
+  stroke-width: 3;
+}
+
+.tach-gear-box {
+  fill: var(--color-dark-elevated);
+  stroke: var(--color-dark-border-strong);
+  stroke-width: 1.5;
+}
+
+.tach-gear-text {
+  fill: var(--color-dark-text);
+  font-family: var(--font-mono);
+  font-size: 38px;
+  font-weight: 700;
+}
+
+.tach-rpm-text {
+  fill: var(--color-accent-dark);
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.tach-unit-text {
+  fill: var(--color-dark-muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+/* Statusna traka TC + Temperatura izduva */
+.dyno-status-strip {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--color-dark-border);
+}
+
+.tc-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.8rem;
+  border-radius: var(--radius-xs);
+  background-color: var(--color-dark-elevated);
+  border: 1px solid var(--color-dark-border-strong);
+  color: var(--color-dark-muted);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.tc-pill.is-active {
+  background-color: var(--color-dark-warning);
+  border-color: var(--color-dark-warning);
+  color: var(--color-dark-bg);
+}
+
+.exhaust-meter {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.exhaust-meter__head {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--color-dark-muted);
+}
+
+.exhaust-meter__val {
+  color: var(--color-dark-text);
+  font-weight: 600;
+}
+
+.exhaust-meter__svg {
+  width: 100%;
+  height: 10px;
+}
+
+/* Desni panel: 4 KPI + Gas + Quickshifter */
+.dyno-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.dyno-kpi {
+  background-color: var(--color-dark-bg);
+  border: 1px solid var(--color-dark-border);
+  border-radius: var(--radius-sm);
+  padding: 0.8rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.dyno-kpi__label {
+  font-size: 0.76rem;
+  color: var(--color-dark-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-family: var(--font-mono);
+}
+
+.dyno-kpi__val {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--color-dark-text);
+}
+
+.dyno-kpi__val--copper {
+  color: var(--color-primary-dark);
+}
+
+.dyno-kpi__val--teal {
+  color: var(--color-accent-dark);
+}
+
+.throttle-box {
+  background-color: var(--color-dark-bg);
+  border: 1px solid var(--color-dark-border);
+  border-radius: var(--radius-md);
+  padding: 0.9rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.throttle-box__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.throttle-box__pct {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-primary-dark);
+  font-size: 1rem;
+}
+
+.shifter-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.shifter-btn {
+  min-height: 50px;
+  padding: 0.55rem 0.5rem;
+  font-size: 0.86rem;
+}
+
+.dyno-secondary-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.kbd-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  color: var(--color-dark-muted);
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--color-dark-border);
+}
+
+.kbd-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  padding: 0.12rem 0.42rem;
+  border-radius: var(--radius-xs);
+  background-color: var(--color-dark-elevated);
+  border: 1px solid var(--color-dark-border-strong);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-dark-text);
+}
+
+/* === 4. Laboratorija Nagiba, Kamov Krug & Sasija (#sasija) === */
+.lab-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+@media (min-width: 1024px) {
+  .lab-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.lab-card-dark {
+  background-color: var(--color-dark-surface);
+  color: var(--color-dark-text);
+  border: 1px solid var(--color-dark-border);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.15rem, 2.5vw, 1.6rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.lab-card-light {
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.15rem, 2.5vw, 1.6rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  box-shadow: var(--shadow-subtle);
+}
+
+.lab-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.surface-selector {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.45rem;
+}
+
+@media (min-width: 520px) {
+  .surface-selector {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.surface-btn {
+  min-height: 44px;
+  padding: 0.45rem 0.65rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-dark-border-strong);
+  background-color: var(--color-dark-bg);
+  color: var(--color-dark-muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.1rem;
+  transition: background-color var(--dur-micro) var(--ease-standard), border-color var(--dur-micro) var(--ease-standard), color var(--dur-micro) var(--ease-standard);
+}
+
+.surface-btn:hover {
+  color: var(--color-dark-text);
+  border-color: var(--color-accent-dark);
+}
+
+.surface-btn[aria-pressed="true"] {
+  background-color: var(--color-accent-dark);
+  border-color: var(--color-accent-dark);
+  color: var(--color-accent-dark-ink);
+}
+
+.surface-btn__mu {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  opacity: 0.88;
+}
+
+/* Dvostruki SVG: Nagib + Kamov krug */
+.lean-kamm-pair {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.85rem;
+}
+
+@media (min-width: 480px) {
+  .lean-kamm-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.svg-instrument {
+  background-color: var(--color-dark-bg);
+  border: 1px solid var(--color-dark-border);
+  border-radius: var(--radius-md);
+  padding: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.svg-instrument__title {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-dark-muted);
+}
+
+.svg-instrument__readout {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-dark-text);
+}
+
+.lean-svg,
+.kamm-svg {
+  width: 100%;
+  max-width: 220px;
+  height: auto;
+}
+
+.kamm-dot {
+  fill: var(--color-accent-dark);
+  stroke: var(--color-dark-bg);
+  stroke-width: 2;
+}
+
+.kamm-dot.is-caution {
+  fill: var(--color-dark-warning);
+}
+
+.kamm-dot.is-limit {
+  fill: var(--color-dark-error);
+}
+
+.kamm-vector {
+  stroke: var(--color-accent-dark);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.kamm-vector.is-caution {
+  stroke: var(--color-dark-warning);
+}
+
+.kamm-vector.is-limit {
+  stroke: var(--color-dark-error);
+}
+
+/* Baner granice prijanjanja */
+.traction-banner {
+  padding: 0.75rem 0.95rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-accent-dark);
+  background-color: rgba(45, 212, 191, 0.1);
+  color: var(--color-accent-dark);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.traction-banner[data-state="caution"] {
+  border-color: var(--color-dark-warning);
+  background-color: rgba(251, 191, 36, 0.12);
+  color: var(--color-dark-warning);
+}
+
+.traction-banner[data-state="limit"] {
+  border-color: var(--color-dark-error);
+  background-color: rgba(248, 113, 113, 0.14);
+  color: var(--color-dark-error);
+}
+
+/* Klizaci parametara */
+.slider-stack {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.55rem;
+}
+
+@media (min-width: 520px) {
+  .slider-stack--two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+}
+
+.slider-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.slider-item__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.slider-item__val {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-primary-text);
+  font-weight: 600;
+}
+
+.lab-card-dark .slider-item__val {
+  color: var(--color-accent-dark);
+}
+
+/* 4 Izracunata KPI u Rider Setup Tuneru */
+.tuner-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+@media (min-width: 640px) {
+  .tuner-kpi-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.tuner-kpi {
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 0.7rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.tuner-kpi__label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+}
+
+.tuner-kpi__val {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.tuner-kpi__sub {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-accent);
+}
+
+/* Canvas Dyno Chart */
+.dyno-chart-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.dyno-chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+}
+
+.legend-items {
+  display: flex;
+  gap: 1rem;
+}
+
+.legend-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.legend-dot::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.legend-dot--hp::before {
+  background-color: var(--color-primary);
+}
+
+.legend-dot--nm::before {
+  background-color: var(--color-accent);
+}
+
+.dyno-canvas {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 600 / 260;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-bg);
+}
+
+.server-verify-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding-top: 0.4rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.server-verify-msg {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--color-accent);
+}
+
+/* === 7. Stit & Integritet Slide-Over Drawer === */
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 950;
+  background-color: rgba(17, 19, 23, 0.74);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.security-drawer {
+  width: min(440px, 100vw);
+  height: 100%;
+  background-color: var(--color-dark-bg);
+  color: var(--color-dark-text);
+  border-left: 1px solid var(--color-dark-border);
+  box-shadow: var(--shadow-drawer);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.security-drawer__header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background-color: var(--color-dark-bg);
+  padding: 1.1rem 1.25rem;
+  border-bottom: 1px solid var(--color-dark-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.security-drawer__title-group {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.security-drawer__body {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.sec-block {
+  background-color: var(--color-dark-surface);
+  border: 1px solid var(--color-dark-border);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.sec-block__title {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-accent-dark);
+}
+
+.sec-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-size: 0.84rem;
+}
+
+.sec-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--color-dark-border);
+}
+
+.sec-list li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.sec-list__ok {
+  font-family: var(--font-mono);
+  color: var(--color-dark-success);
+  font-weight: 600;
+}
+
+.rate-meter {
+  width: 100%;
+  height: 12px;
+}
+
+.xss-output {
+  background-color: var(--color-dark-bg);
+  border: 1px solid var(--color-dark-border);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--color-dark-success);
+  word-break: break-word;
+  min-height: 2.5rem;
+}

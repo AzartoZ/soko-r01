@@ -1,0 +1,32 @@
+name: SOKO R-01 CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  backend-tests:
+    name: Pytest (Validacija, Fizika, API i Bezbednost)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Preuzmi kod
+        uses: actions/checkout@v4
+
+      - name: Instaliraj uv
+        uses: astral-sh/setup-uv@v4
+        with:
+          enable-cache: true
+
+      - name: Postavi Python 3.12
+        run: uv python install 3.12
+
+      - name: Sinhronizuj zavisnosti
+        run: uv sync --python 3.12 --extra dev
+
+      - name: Pokreni in-process ASGI pytest suitu
+        run: uv run --python 3.12 pytest -v

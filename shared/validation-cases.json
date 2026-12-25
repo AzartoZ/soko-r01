@@ -1,0 +1,304 @@
+{
+  "version": "1.0.0",
+  "description": "Kanonski validacioni ugovor za SOKO R-01 koji identično izvršavaju klijentski i serverski sloj.",
+  "rules": {
+    "phone": {
+      "min_digits": 6,
+      "max_digits": 15,
+      "allowed_chars_pattern": "^\\+?[0-9\\s().-]+$"
+    },
+    "email": {
+      "max_length": 254
+    },
+    "full_name": {
+      "min_length": 2,
+      "max_length": 80
+    },
+    "notes": {
+      "max_length": 400
+    },
+    "allowlists": {
+      "finish": [
+        "titanium-alabaster",
+        "carbon-night",
+        "copper-track"
+      ],
+      "riding_mode": [
+        "rain",
+        "street",
+        "track"
+      ],
+      "session_type": [
+        "test-ride",
+        "studio-presentation",
+        "chassis-consultation"
+      ],
+      "surface": [
+        "dry-asphalt",
+        "wet-asphalt",
+        "track-slick"
+      ]
+    },
+    "ranges": {
+      "rider_mass_kg": { "min": 55, "max": 125 },
+      "preload_mm": { "min": 0, "max": 15 },
+      "rebound_clicks": { "min": 1, "max": 20 },
+      "rear_sprocket": { "min": 40, "max": 45 }
+    }
+  },
+  "fields": {
+    "phone": {
+      "rule_description": "Dozvoljeni su samo cifre i znaci formatiranja (+, razmaci, crtice, zagrade, tačke), ukupno između 6 i 15 cifara.",
+      "cases": [
+        {
+          "input": "063 123 456",
+          "expected_valid": true,
+          "note": "9 cifara i dva razmaka."
+        },
+        {
+          "input": "+381 63 123 4567",
+          "expected_valid": true,
+          "note": "12 cifara sa međunarodnim prefiksom."
+        },
+        {
+          "input": "(011) 234-5678",
+          "expected_valid": true,
+          "note": "10 cifara sa zagradama i crticom."
+        },
+        {
+          "input": "123456",
+          "expected_valid": true,
+          "note": "Donja granica — tačno 6 cifara."
+        },
+        {
+          "input": "+381641234567890",
+          "expected_valid": true,
+          "note": "Gornja granica — tačno 15 cifara."
+        },
+        {
+          "input": "12-345",
+          "expected_valid": false,
+          "note": "6 znakova, ali samo 5 cifara — i klijent i server moraju da odbiju."
+        },
+        {
+          "input": "1234567890123456",
+          "expected_valid": false,
+          "note": "16 cifara — iznad gornje granice."
+        },
+        {
+          "input": "",
+          "expected_valid": false,
+          "note": "Prazan unos."
+        },
+        {
+          "input": "   ---   ",
+          "expected_valid": false,
+          "note": "Samo znakovi formatiranja bez cifara."
+        },
+        {
+          "input": "+381 64 ABC 4567",
+          "expected_valid": false,
+          "note": "Sadrži nedozvoljena slova."
+        },
+        {
+          "input": "063+123456",
+          "expected_valid": false,
+          "note": "Znak + je dozvoljen isključivo na početku broja."
+        },
+        {
+          "input": "+381 64 123 4567\r\nBcc: napad@example.com",
+          "expected_valid": false,
+          "note": "CRLF header injection pokušaj u telefonu."
+        }
+      ]
+    },
+    "email": {
+      "rule_description": "Strogi format adrese bez belina, do 254 znaka, bez CRLF ili kontrolnih znakova.",
+      "cases": [
+        {
+          "input": "milan.petrovic@example.com",
+          "expected_valid": true,
+          "note": "Standardna validna adresa."
+        },
+        {
+          "input": "soko+telemetrija@atelier-moto.rs",
+          "expected_valid": true,
+          "note": "Validna adresa sa plus tagom i crticom u domenu."
+        },
+        {
+          "input": "korisnik@sub.domen.co.rs",
+          "expected_valid": true,
+          "note": "Višeslojni domen."
+        },
+        {
+          "input": "",
+          "expected_valid": false,
+          "note": "Prazna adresa."
+        },
+        {
+          "input": "neispravna-adresa",
+          "expected_valid": false,
+          "note": "Nedostaje @ i domen."
+        },
+        {
+          "input": "milan@localhost",
+          "expected_valid": false,
+          "note": "Nedostaje TLD."
+        },
+        {
+          "input": "milan..petrovic@example.com",
+          "expected_valid": false,
+          "note": "Uzastopne tačke nisu dozvoljene."
+        },
+        {
+          "input": "milan petrovic@example.com",
+          "expected_valid": false,
+          "note": "Sadrži razmak."
+        },
+        {
+          "input": "milan@example.com\r\nBcc: admin@example.com",
+          "expected_valid": false,
+          "note": "CRLF email header injection."
+        },
+        {
+          "input": "milan@example.com%0aBcc:admin@example.com",
+          "expected_valid": false,
+          "note": "URL-kodirani LF header injection."
+        },
+        {
+          "input": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@example.com",
+          "expected_valid": false,
+          "note": "Premašuje maksimum od 254 znaka."
+        }
+      ]
+    },
+    "full_name": {
+      "rule_description": "Od 2 do 80 znakova, slova (uključujući latin-ext č ć ž š đ i ćirilicu), razmaci, crtice i apostrofi; bez CRLF i HTML tagova.",
+      "cases": [
+        {
+          "input": "Milan Petrović",
+          "expected_valid": true,
+          "note": "Srpska latinica sa dijakriticima."
+        },
+        {
+          "input": "Đorđe Čolić-Šarić",
+          "expected_valid": true,
+          "note": "Puna latin-ext podrška i prezime sa crticom."
+        },
+        {
+          "input": "Марко Јовановић",
+          "expected_valid": true,
+          "note": "Srpska ćirilica."
+        },
+        {
+          "input": "Ana O'Connor",
+          "expected_valid": true,
+          "note": "Validan apostrof u prezimenu."
+        },
+        {
+          "input": "A",
+          "expected_valid": false,
+          "note": "Prekratko (ispod 2 znaka)."
+        },
+        {
+          "input": "   ",
+          "expected_valid": false,
+          "note": "Samo beline."
+        },
+        {
+          "input": "Milan\r\nSubject: Injekcija",
+          "expected_valid": false,
+          "note": "CRLF header injection u imenu."
+        },
+        {
+          "input": "Milan%0d%0aBcc:x@y.com",
+          "expected_valid": false,
+          "note": "URL-kodirani CRLF u imenu."
+        },
+        {
+          "input": "<script>alert(1)</script>",
+          "expected_valid": false,
+          "note": "XSS payload u imenu."
+        },
+        {
+          "input": "Milan'; DROP TABLE bookings; --",
+          "expected_valid": false,
+          "note": "SQLi sintaksa u imenu."
+        },
+        {
+          "input": "Milan Petrović Đorđević Nikolić Stanković Kovačević Jovanović Marković Ilić Popović",
+          "expected_valid": false,
+          "note": "Predugačko (preko 80 znakova)."
+        }
+      ]
+    },
+    "finish": {
+      "rule_description": "Stroga allowlist lista fabričkih završnih obrada SOKO R-01.",
+      "cases": [
+        { "input": "titanium-alabaster", "expected_valid": true, "note": "Titanijum Alabaster." },
+        { "input": "carbon-night", "expected_valid": true, "note": "Karbon Noć." },
+        { "input": "copper-track", "expected_valid": true, "note": "Bakar Staza." },
+        { "input": "neon-green", "expected_valid": false, "note": "Nepostojeća završna obrada." },
+        { "input": "", "expected_valid": false, "note": "Prazan unos." }
+      ]
+    },
+    "riding_mode": {
+      "rule_description": "Stroga allowlist lista režima vožnje SOKO R-01.",
+      "cases": [
+        { "input": "rain", "expected_valid": true, "note": "Režim Kiša." },
+        { "input": "street", "expected_valid": true, "note": "Režim Ulica." },
+        { "input": "track", "expected_valid": true, "note": "Režim Staza." },
+        { "input": "race-unlimited", "expected_valid": false, "note": "Nedozvoljen režim." },
+        { "input": "TRACK", "expected_valid": false, "note": "Strogo poređenje malim slovima." }
+      ]
+    },
+    "session_type": {
+      "rule_description": "Stroga allowlist lista tipova termina.",
+      "cases": [
+        { "input": "test-ride", "expected_valid": true, "note": "Test vožnja." },
+        { "input": "studio-presentation", "expected_valid": true, "note": "Studijska prezentacija." },
+        { "input": "chassis-consultation", "expected_valid": true, "note": "Konsultacija za šasiju." },
+        { "input": "home-delivery", "expected_valid": false, "note": "Van allowlist-e." }
+      ]
+    },
+    "surface": {
+      "rule_description": "Stroga allowlist lista podloga za laboratoriju nagiba.",
+      "cases": [
+        { "input": "dry-asphalt", "expected_valid": true, "note": "Suv asfalt." },
+        { "input": "wet-asphalt", "expected_valid": true, "note": "Vlažan asfalt." },
+        { "input": "track-slick", "expected_valid": true, "note": "Staza slick." },
+        { "input": "gravel", "expected_valid": false, "note": "Nepodržana podloga." }
+      ]
+    },
+    "notes": {
+      "rule_description": "Opciona napomena do 400 znakova, bez CRLF injekcija i skript obrazaca.",
+      "cases": [
+        {
+          "input": "",
+          "expected_valid": true,
+          "note": "Prazna napomena je dozvoljena."
+        },
+        {
+          "input": "Zanima me podešavanje zadnjeg lančanika 43T i probna vožnja u režimu Ulica.",
+          "expected_valid": true,
+          "note": "Normalan srpski tekst sa dijakriticima."
+        },
+        {
+          "input": "Napomena\r\nBcc: spoof@example.com",
+          "expected_valid": false,
+          "note": "CRLF nije dozvoljen u napomeni."
+        },
+        {
+          "input": "Test %0d%0a injekcija",
+          "expected_valid": false,
+          "note": "URL-kodirani CRLF u napomeni."
+        },
+        {
+          "input": "<script>fetch('https://evil.example')</script>",
+          "expected_valid": false,
+          "note": "Skript tag u napomeni."
+        }
+      ]
+    }
+  }
+}
